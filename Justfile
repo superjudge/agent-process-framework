@@ -19,7 +19,8 @@ verify: lint
     @just test
 
 test:
-    @command -v lychee >/dev/null && lychee --offline --no-progress . \
+    @~/.cargo/bin/lychee --version >/dev/null 2>&1 || command -v lychee >/dev/null && \
+      { ~/.cargo/bin/lychee --offline --no-progress . 2>/dev/null || lychee --offline --no-progress .; } \
       || echo "test: lychee not installed; skipping link check (cargo/brew install lychee)"
 
 # ---- Generator ----
