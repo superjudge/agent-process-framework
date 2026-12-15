@@ -1,4 +1,4 @@
-# agent-template
+# agent-process-framework
 
 A generator for new projects that enforce a specific AI-assisted
 development process. Not a template you fork: run `just new NAME HOST`
