@@ -4,6 +4,42 @@ You are working in a project that follows a spec-driven process. These rules
 are canonical. Host-specific memory files (CLAUDE.md etc.) only point here;
 do not duplicate rules there.
 
+## Isolation mode
+
+This project's isolation mode is declared in `AGENTS.md` under the line
+`Isolation mode: <mode>` (set at project creation; change it by editing
+this file when the way you run sessions changes).
+
+**Both modes — universal baseline:**
+
+- Never commit directly to `main`. Every unit of work lives on a branch:
+  `cr/NNNN-short-title` for specced work, `chore/short-title` for small
+  changes. Branch from the current `main` tip.
+- `main` moves only via merging a branch whose `just verify` is green.
+  Local work on `main` is limited to pulling fast-forwards.
+
+**Modes:**
+
+- **`single`** — one session at a time works in the main checkout, on a
+  branch per the baseline above. No worktree ceremony.
+- **`worktree`** — parallel sessions, one CR each: each CR's branch is
+  checked out in its own git worktree and the main checkout stays on
+  `main`, untouched. Conventions:
+  - Worktree path: `../<repo>-wt-<cr-number>` (e.g.
+    `../myproj-wt-0007`), created with
+    `git worktree add ../<repo>-wt-NNNN -b cr/NNNN-short-title`.
+  - One worktree per CR; close it when the CR merges
+    (`git worktree remove`, then delete the branch).
+  - The CR's `just verify` must pass **inside its worktree** (cold-cache
+    runs are part of the gate; if deps need a setup step, add it to a
+    `just setup` recipe so every fresh worktree is reproducible).
+  - Do not create files in another CR's worktree; coordinate via the CR
+    docs, not by touching each other's trees.
+  - Merge order: first verify-green CR merges, others rebase onto the new
+    `main` and re-verify before their own merge.
+
+Isolation mode: single
+
 ## When a spec is required
 
 Write a numbered spec before implementing if ANY of these hold:

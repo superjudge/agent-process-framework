@@ -3,10 +3,12 @@
 # Usage: new-project.sh NAME HOST        (HOST: claude | opencode | antigravity | lumo)
 set -euo pipefail
 
-usage() { echo "usage: $0 NAME claude|opencode|antigravity" >&2; exit 1; }
-[ $# -eq 2 ] || usage
+usage() { echo "usage: $0 NAME claude|opencode|antigravity|lumo [single|worktree]" >&2; exit 1; }
+[ $# -ge 2 ] && [ $# -le 3 ] || usage
 NAME=$1
 HOST=$2
+MODE=${3:-single}
+case "$MODE" in single | worktree) ;; *) echo "unknown mode '$MODE'" >&2; exit 1 ;; esac
 
 case "$HOST" in
   claude | opencode | antigravity | lumo) ;;
@@ -21,6 +23,7 @@ DEST="$PWD/$NAME"
 mkdir -p "$DEST"
 mkdir -p "$DEST/docs/specs" "$DEST/docs/plans"
 cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/.gitignore" "$DEST/"
+sed -i "s/^Isolation mode: single$/Isolation mode: $MODE/" "$DEST/AGENTS.md"
 cp "$SRC/docs/SHORTCUTS.md" "$DEST/docs/SHORTCUTS.md"
 cp "$SRC/docs/BACKLOG.md" "$DEST/docs/BACKLOG.md"
 cp -r "$SRC/docs/specs/". "$DEST/docs/specs/"
@@ -69,6 +72,6 @@ case "$HOST" in
     ;;
 esac
 
-echo "created $NAME (host: $HOST)"
+echo "created $NAME (host: $HOST, isolation: $MODE)"
 echo "next:"
 echo "  cd $NAME && git init && \$EDITOR Justfile   # fill in real lint/build/test"
