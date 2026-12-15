@@ -17,6 +17,16 @@ this file when the way you run sessions changes).
   changes. Branch from the current `main` tip.
 - `main` moves only via merging a branch whose `just verify` is green.
   Local work on `main` is limited to pulling fast-forwards.
+- Branch lifecycle: a merged branch is deleted immediately
+  (`git branch -d`, or `git push origin --delete` if it was pushed);
+  deleted-after-merge is the default because the merge commit preserves
+  the history and a lingering branch invites stale-rebase confusion.
+  Exception: keep a branch only if it failed post-merge verification and
+  a follow-up fix CR is open — then rename the finding in the CR doc and
+  delete when that fix lands.
+- This cleanup is part of merging a CR, not an optional extra: the merge
+  isn't complete until the branch is gone (and the worktree, in worktree
+  mode).
 
 **Modes:**
 
