@@ -59,6 +59,11 @@ case "$HOST" in
     mkdir -p "$DEST/.lumo/plugins/project-process"
     cp "$SRC/adapters/lumo/plugin.json" "$DEST/.lumo/plugins/project-process/plugin.json"
     cp "$SRC/adapters/lumo/config.json" "$DEST/.lumo/config.json"
+    # Seed curated project memory: orientation line pointing at AGENTS.md
+    # (the versioned canon), so a fresh session is oriented before any
+    # session learnings accumulate below it.
+    mkdir -p "$DEST/.lumo"
+    cp "$SRC/adapters/lumo/memory.md" "$DEST/.lumo/memory.md"
     echo "note (lumo): run 'lumo trust' once inside the project to enable" \
          "the project-process plugin"
     ;;
