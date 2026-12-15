@@ -84,6 +84,15 @@ never run.
 - Enforcement hooks for the isolation baseline.
 - Deploy steps, secrets, releases — not yet.
 
+## Amendments
+
+- 2026-12-15: Added LICENSE (GPL-3.0-or-later). Required for the
+  hosted Forgejo Actions eligibility (public + free-libre license per
+  Codeberg Terms of Use §2(1)1); GPL-3.0 is on the FSF list the terms
+  reference. No invariant impact: license is metadata, not behavior.
+- 2026-12-15: ADR-0002 amended for dual-forge `runs-on` matrix
+  (details at ADR).
+
 ## Open questions
 
 - Woodpecker version pinning of the base image tag (bookworm vs
