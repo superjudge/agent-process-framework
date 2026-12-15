@@ -44,6 +44,6 @@ check), locally and in CI.
 
 ## Creating a project
 
-    just new my-project claude    # or: opencode | antigravity
+    just new my-project claude    # or: opencode | antigravity | lumo
 
 Then `cd my-project`, `git init`, and start at `skills/brainstorm-spec`.
