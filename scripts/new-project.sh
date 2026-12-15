@@ -49,26 +49,18 @@ case "$HOST" in
   lumo)
     # Lumo Code has no AGENTS.md-style rules file; it loads skills from
     # skills/ (Agent Skills standard) and memory from .lumo/memory.md.
-    # Bridge the gap: a project-process skill that carries AGENTS.md's
-    # rules, since AGENTS.md alone is not injected into Lumo's context.
+    # Two-layer bridge so the rules arrive even on routine tasks:
+    #   1. skills/project-process  — the pointer skill (read AGENTS.md)
+    #   2. a local plugin whose user_prompt hook injects the same
+    #      pointer as additional_context on every prompt. Needs one
+    #      `lumo trust` per project (it runs a command).
     mkdir -p "$DEST/skills/project-process"
-    {
-      printf '%s\n' \
-        '---' \
-        'name: project-process' \
-        'description: The canonical development process rules for this' \
-        '  project (spec threshold, no-TDD, slice discipline, verify gate,' \
-        '  review and retro rules). Read AGENTS.md for the full text and' \
-        '  follow it whenever working on anything substantive.' \
-        '---' \
-        '' \
-        'The full process rules live in AGENTS.md at the repo root.' \
-        'Read that file now and treat it as binding for all work in' \
-        'this project. Summary of what it governs: when a numbered spec' \
-        'is required, the spec lifecycle, slice/test discipline, the' \
-        'just-verify gate, spec-critique review, and retrospectives for' \
-        'escaped bugs.'
-    } > "$DEST/skills/project-process/SKILL.md"
+    cp "$SRC/adapters/lumo/SKILL.md" "$DEST/skills/project-process/SKILL.md"
+    mkdir -p "$DEST/.lumo/plugins/project-process"
+    cp "$SRC/adapters/lumo/plugin.json" "$DEST/.lumo/plugins/project-process/plugin.json"
+    cp "$SRC/adapters/lumo/config.json" "$DEST/.lumo/config.json"
+    echo "note (lumo): run 'lumo trust' once inside the project to enable" \
+         "the project-process plugin"
     ;;
 esac
 
