@@ -67,12 +67,17 @@ never run.
   compatibility with `.github/` workflows is treated as opportunistic
   (it works, but hosted runners are labelled `codeberg-*` not
   `ubuntu-latest` and are tightly capped, so we do not rely on it).
+  Amended: the `.github/workflows/verify.yml` now declares BOTH labels
+  via a matrix (`ubuntu-latest` + `codeberg-small`), so the same file
+  works on either forge without edits. Woodpecker (`.woodpecker/`)
+  remains the fallback for pipelines that outgrow Actions caps.
   - Context: observed PR hang waiting for an `ubuntu-latest` runner;
     Codeberg docs declare Woodpecker the recommended hosted CI.
-  - Consequences: `.woodpecker/verify.yaml` must stay the authoritative
-    gate on Codeberg; the GH workflow exists for mirrors only. CI-tool
-    installation in CI uses prebuilt release binaries over source
-    builds where available (speed + cap-friendliness).
+  - Consequences: gate logic stays only in the Justfile; the GH-format
+    workflow is the portable artifact (GH + Forgejo Actions both consume
+    it); Woodpecker kept for heavier pipelines. CI-tool installation
+    uses prebuilt release binaries over source builds where available
+    (speed + cap-friendliness).
 
 ## Non-goals
 

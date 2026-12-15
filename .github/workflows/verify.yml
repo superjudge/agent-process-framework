@@ -1,4 +1,8 @@
 name: verify
+# Portable by design: this file is consumed both by real GitHub Actions
+# (on mirrors) and by Forgejo Actions on Codeberg, which reuses the GH
+# Actions format. `runs-on` is a matrix so each forge finds its own label;
+# unknown labels just mean the other forge's entry never matches there.
 on:
   push:
     branches: [main]
@@ -6,17 +10,21 @@ on:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        runs-on: [ubuntu-latest, codeberg-small]
+    runs-on: ${{ matrix.runs-on }}
     steps:
       - uses: actions/checkout@v4
       - uses: extractions/setup-just@v2
-      # lychee (Rust link checker) for the test stage; cached cargo build
-      - uses: actions/cache@v4
-        with:
-          path: |
-            ~/.cargo/bin
-            ~/.cargo/registry
-            ~/.rustup
-          key: lychee-${{ runner.os }}
-      - run: cargo install lychee || true
+      # lychee: prebuilt static binary, checksum-verified (fast, no cargo)
+      - run: |
+          LYCHEE_VERSION=v0.24.2
+          LYCHEE_ASSET=lychee-x86_64-unknown-linux-musl.tar.gz
+          curl -fsSLo $LYCHEE_ASSET https://github.com/lycheeverse/lychee/releases/download/lychee-$LYCHEE_VERSION/$LYCHEE_ASSET
+          curl -fsSLo $LYCHEE_ASSET.sha256 https://github.com/lycheeverse/lychee/releases/download/lychee-$LYCHEE_VERSION/$LYCHEE_ASSET.sha256
+          sha256sum -c $LYCHEE_ASSET.sha256
+          tar -xzf $LYCHEE_ASSET --strip-components=1 lychee-x86_64-unknown-linux-musl/lychee
+          chmod +x lychee && mkdir -p ~/.local/bin && mv lychee ~/.local/bin/
+      - run: echo "$HOME/.local/bin" >> $GITHUB_PATH
       - run: just verify
