@@ -7,11 +7,13 @@ when:
   - event: pull_request
 
 steps:
-  install-just:
+  deps:
     image: alpine:3.20
     commands:
-      - apk add --no-cache just nodejs npm git py3-yaml
+      - apk add --no-cache just nodejs npm git rust cargo
   verify:
     image: alpine:3.20
     commands:
+      - export PATH="$HOME/.cargo/bin:$PATH"
+      - cargo install lychee || true   # slow first run, cached afterwards if a cache plugin is added
       - just verify

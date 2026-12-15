@@ -25,7 +25,7 @@ never run.
 
 ## Contracts
 
-- New file `​.woodpecker/verify.yaml` (Woodpecker pipeline format):
+- New file `.woodpecker/verify.yaml` (Woodpecker pipeline format):
   triggers on push to main and on PR; single step `verify` running
   `just verify` inside a container with git/node/cargo present.
 - `scripts/new-project.sh`: copies `.woodpecker/` into generated
