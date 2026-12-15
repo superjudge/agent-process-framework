@@ -67,9 +67,12 @@ never run.
   compatibility with `.github/` workflows is treated as opportunistic
   (it works, but hosted runners are labelled `codeberg-*` not
   `ubuntu-latest` and are tightly capped, so we do not rely on it).
-  Amended: the `.github/workflows/verify.yml` now declares BOTH labels
-  via a matrix (`ubuntu-latest` + `codeberg-small`), so the same file
-  works on either forge without edits. Woodpecker (`.woodpecker/`)
+  Amended: a dual-label `runs-on` matrix was tried to make one file
+  serve both forges; reverted — a matrix ALWAYS expands to one job per
+  label on each forge, so the foreign label queues forever (observed:
+  `codeberg-small` pending on GitHub). Single-label files per platform
+  is the honest model; the GH file targets `ubuntu-latest` only and
+  Codeberg's gate lives in `.woodpecker/`. Woodpecker (`.woodpecker/`)
   remains the fallback for pipelines that outgrow Actions caps.
   - Context: observed PR hang waiting for an `ubuntu-latest` runner;
     Codeberg docs declare Woodpecker the recommended hosted CI.

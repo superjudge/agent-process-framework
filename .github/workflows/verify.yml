@@ -1,8 +1,8 @@
 name: verify
-# Portable by design: this file is consumed both by real GitHub Actions
-# (on mirrors) and by Forgejo Actions on Codeberg, which reuses the GH
-# Actions format. `runs-on` is a matrix so each forge finds its own label;
-# unknown labels just mean the other forge's entry never matches there.
+# Runs on GitHub Actions; on Codeberg the primary CI is Woodpecker
+# (.woodpecker/verify.yaml). Forgejo Actions compatibility is
+# opportunistic only (ADR-0002) — a fork/mirror may point this file at
+# a Codeberg runner label, but we don't rely on it.
 on:
   push:
     branches: [main]
@@ -10,10 +10,7 @@ on:
 
 jobs:
   verify:
-    strategy:
-      matrix:
-        runs-on: [ubuntu-latest, codeberg-small]
-    runs-on: ${{ matrix.runs-on }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: extractions/setup-just@v2
