@@ -31,6 +31,10 @@ never run.
 - `scripts/new-project.sh`: copies `.woodpecker/` into generated
   projects (same conditional style as `.github`).
 - `README.md`: CI section updated to describe both pipelines.
+- `AGENTS.md`: when remote CI is configured (any forge), merges into
+  `main` happen via the forge's PR/merge mechanism so the required
+  status check applies; local merge-to-main is reserved for when no
+  remote CI exists.
 
 ## Invariants
 
@@ -61,8 +65,6 @@ never run.
 
 ## Non-goals
 
-- Branch protection / required status checks (Codeberg-side config —
-  separate discussion this session, no repo change needed yet).
 - Enforcement hooks for the isolation baseline.
 - Deploy steps, secrets, releases — not yet.
 

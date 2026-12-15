@@ -17,6 +17,9 @@ this file when the way you run sessions changes).
   changes. Branch from the current `main` tip.
 - `main` moves only via merging a branch whose `just verify` is green.
   Local work on `main` is limited to pulling fast-forwards.
+- When the project has remote CI (any forge), merges into `main` go
+  through the forge's PR/merge mechanism so the required status check
+  applies. Local merge-to-main is only for repos without remote CI.
 - Branch lifecycle: a merged branch is deleted immediately
   (`git branch -d`, or `git push origin --delete` if it was pushed);
   deleted-after-merge is the default because the merge commit preserves
