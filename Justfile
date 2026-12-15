@@ -1,0 +1,29 @@
+# Self-verification and project generator
+
+# ---- Gate for THIS repo (markdown-only) ----
+
+# Format check / lint / build / test for a markdown-only project:
+#   fmt   : prettier check (once configured; see specs/)
+#   lint  : markdownlint over all markdown
+#   build : nothing to compile — checks AGENTS.md/Justfile sanity
+#   test  : link check across markdown
+
+lint:
+    @npx --yes markdownlint-cli .
+
+build:
+    @echo "build: markdown-only repo, nothing to compile"
+
+verify: lint
+    @just build
+    @just test
+
+test:
+    @echo "test: linkcheck placeholder — wire lychee or similar in specs/"
+
+# ---- Generator ----
+
+# Create a new project from this template, targeting one agent host.
+# Usage: just new NAME HOST      (HOST: claude | opencode)
+new NAME HOST:
+    @bash scripts/new-project.sh {{NAME}} {{HOST}}

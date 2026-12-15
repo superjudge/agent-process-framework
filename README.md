@@ -1,0 +1,45 @@
+# agent-template
+
+A generator for new projects that enforce a specific AI-assisted development
+process. Not a template you fork: run `just new NAME HOST` and get a ready
+directory.
+
+## The process (fixed)
+
+- **Heavy front, light middle, automated back.** Heavy spec/brainstorm/design
+  review; freeform implementation; verification is fully automated.
+- **Specs above a threshold only.** Trivial changes skip the spec workflow
+  (see AGENTS.md for the threshold, defined by examples not a number alone).
+- **No TDD.** Tests are written after/beside implementation, derived from the
+  spec's enumerated edge-case and invariant list. Property/fuzz testing is
+  preferred for invariants.
+- **Vertical slices.** Implementation proceeds in slices; each slice ends
+  verified. Tests land in the same slice as the code they cover — never
+  retrofitted at the end.
+- **Contract first** whenever two sides exist (backend/frontend, modules).
+- **Review is spec-critique, not generic code review.** The diff is attacked
+  against the spec's invariant/edge-case lists specifically.
+- **Escaped bugs feed back.** Every escaped bug updates the spec template or
+  tooling so the bug class becomes mechanically caught.
+- **Exactly one gate to merge: `just verify`.** fmt + lint (deny warnings) +
+  build + tests. Same command in CI.
+
+## Layout
+
+    AGENTS.md            canonical process rules (hosts point here)
+    Justfile             self-verify + the `new` generator entrypoint
+    specs/0000-template.md   the CR/spec template (numbered convention)
+    skills/              the process as skill docs, not chat prompts
+    adapters/            per-host shims the generator applies
+    scripts/new-project.sh   the generator itself
+
+## Self-hosting
+
+This repo runs its own process: changes of any substance get a numbered spec
+under `specs/`, and `just verify` gates merges (markdownlint + link check).
+
+## Creating a project
+
+    just new my-project claude    # or: opencode
+
+Then `cd my-project`, `git init`, and start at `skills/brainstorm-spec`.
