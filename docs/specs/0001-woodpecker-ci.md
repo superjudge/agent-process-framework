@@ -90,6 +90,13 @@ never run.
   hosted Forgejo Actions eligibility (public + free-libre license per
   Codeberg Terms of Use §2(1)1); GPL-3.0 is on the FSF list the terms
   reference. No invariant impact: license is metadata, not behavior.
+- 2026-12-15: Relicensed MIT, same day, before merge — review showed
+  GPL's copyleft would encumber GENERATED projects (the generator
+  copies template files into them), against the intent that users'
+  projects stay freely licensed. MIT + an explicit "generated projects
+  are not covered" note in LICENSE achieves the goal without that
+  coupling. MIT is OSI-approved and satisfies Codeberg ToS §2(1)1
+  equally.
 - 2026-12-15: ADR-0002 amended for dual-forge `runs-on` matrix
   (details at ADR).
 

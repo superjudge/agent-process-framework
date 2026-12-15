@@ -4,8 +4,8 @@ A generator for new projects that enforce a specific AI-assisted
 development process. Not a template you fork: run `just new NAME HOST`
 and get a ready directory.
 
-Licensed under the GNU General Public License v3.0 — see `LICENSE`.
-SPDX-License-Identifier: GPL-3.0-or-later
+Licensed under the MIT License — see `LICENSE`.
+SPDX-License-Identifier: MIT
 
 ## The process (fixed)
 
