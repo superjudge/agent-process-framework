@@ -20,7 +20,7 @@ DEST="$PWD/$NAME"
 
 mkdir -p "$DEST"
 mkdir -p "$DEST/docs/specs" "$DEST/docs/plans"
-cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$DEST/"
+cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/.gitignore" "$DEST/"
 cp "$SRC/docs/SHORTCUTS.md" "$DEST/docs/SHORTCUTS.md"
 cp "$SRC/docs/BACKLOG.md" "$DEST/docs/BACKLOG.md"
 cp -r "$SRC/docs/specs/". "$DEST/docs/specs/"
