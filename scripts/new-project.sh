@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Create a new project from this template, targeting one agent host.
-# Usage: new-project.sh NAME HOST        (HOST: claude | opencode)
+# Usage: new-project.sh NAME HOST        (HOST: claude | opencode | antigravity)
 set -euo pipefail
 
 usage() { echo "usage: $0 NAME claude|opencode" >&2; exit 1; }
@@ -9,8 +9,8 @@ NAME=$1
 HOST=$2
 
 case "$HOST" in
-  claude | opencode) ;;
-  *) echo "unknown host '$HOST' (supported: claude, opencode)" >&2; exit 1 ;;
+  claude | opencode | antigravity) ;;
+  *) echo "unknown host '$HOST' (supported: claude, opencode, antigravity)" >&2; exit 1 ;;
 esac
 [[ "$NAME" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad project name '$NAME'" >&2; exit 1; }
 
@@ -19,7 +19,10 @@ DEST="$PWD/$NAME"
 [ -e "$DEST" ] && { echo "'$DEST' already exists" >&2; exit 1; }
 
 mkdir -p "$DEST"
-cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/specs" "$SRC/skills" "$DEST/"
+mkdir -p "$DEST/specs" "$DEST/plans"
+cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/SHORTCUTS.md" "$DEST/"
+cp -r "$SRC/specs/". "$DEST/specs/"
+cp -r "$SRC/skills/". "$DEST/skills/"
 
 # Host-specific shim
 case "$HOST" in
@@ -28,6 +31,16 @@ case "$HOST" in
     ;;
   opencode)
     # OpenCode discovers AGENTS.md natively; no pointer needed.
+    # Skills are copied into skills/ verbatim below; OpenCode reads
+    # SKILL.md frontmatter (name/description) from its own discovery
+    # paths, so reference the repo skills/ layout from AGENTS.md.
+    ;;
+  antigravity)
+    # Antigravity reads AGENTS.md natively as a rule and discovers
+    # skills under .agents/skills/<name>/SKILL.md (Agent Skills open
+    # standard) — copy skills there too. Skills stay one level deep.
+    mkdir -p "$DEST/.agents/skills"
+    cp -r "$SRC/skills/". "$DEST/.agents/skills/"
     ;;
 esac
 

@@ -29,6 +29,8 @@ directory.
     AGENTS.md            canonical process rules (hosts point here)
     Justfile             self-verify + the `new` generator entrypoint
     specs/0000-template.md   the CR/spec template (numbered convention)
+    plans/               per-CR slice plans for large changes (optional)
+    SHORTCUTS.md         dated not-now ledger with revisit triggers
     skills/              the process as skill docs, not chat prompts
     adapters/            per-host shims the generator applies
     scripts/new-project.sh   the generator itself
