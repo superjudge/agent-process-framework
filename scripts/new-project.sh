@@ -29,6 +29,7 @@ cp "$SRC/docs/BACKLOG.md" "$DEST/docs/BACKLOG.md"
 cp -r "$SRC/docs/specs/". "$DEST/docs/specs/"
 cp -r "$SRC/docs/plans/". "$DEST/docs/plans/"
 [ -d "$SRC/.github" ] && cp -r "$SRC/.github" "$DEST/.github"
+[ -d "$SRC/.woodpecker" ] && cp -r "$SRC/.woodpecker" "$DEST/.woodpecker"
 cp -r "$SRC/skills/". "$DEST/skills/"
 
 # Host-specific shim

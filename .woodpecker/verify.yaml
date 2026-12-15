@@ -1,0 +1,17 @@
+# Woodpecker CI on Codeberg: run the same single gate (`just verify`).
+# Logic lives in the Justfile, not here (ADR-0001 in CR-0001).
+
+when:
+  - event: push
+    branch: main
+  - event: pull_request
+
+steps:
+  install-just:
+    image: alpine:3.20
+    commands:
+      - apk add --no-cache just nodejs npm git py3-yaml
+  verify:
+    image: alpine:3.20
+    commands:
+      - just verify

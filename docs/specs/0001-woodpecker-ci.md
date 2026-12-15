@@ -1,0 +1,84 @@
+# 0001 — Woodpecker CI on Codeberg + generator ships it
+
+Status: approved
+Date: 2026-12-15
+Author: Johan Liseborn
+
+## Problem
+
+The repo's only CI workflow is `.github/workflows/verify.yml`, but the
+repo is hosted on Codeberg, which runs Woodpecker CI and ignores GitHub
+Actions. So "the gate also runs in CI" (a fixed process decision) is
+currently unenforced: nothing verifies pushes remotely. Generated
+projects inherit the same gap — they get a GH workflow their host may
+never run.
+
+## Constraints
+
+- Host is Codeberg (Woodpecker CI). GitHub Actions support is kept for
+  mirroring, not primary.
+- Public repo ⇒ Codeberg shared runners are free.
+- The gate is exactly `just verify`; CI must run the identical command,
+  not a parallel hand-rolled list.
+- No privileged steps, no secrets needed at this stage.
+- Must not break the existing GH workflow.
+
+## Contracts
+
+- New file `​.woodpecker/verify.yaml` (Woodpecker pipeline format):
+  triggers on push to main and on PR; single step `verify` running
+  `just verify` inside a container with git/node/cargo present.
+- `scripts/new-project.sh`: copies `.woodpecker/` into generated
+  projects (same conditional style as `.github`).
+- `README.md`: CI section updated to describe both pipelines.
+
+## Invariants
+
+- INV-1: Locally pushed main and CI-gated main run the identical
+  command sequence (`just verify`); CI never contains logic the
+  Justfile doesn't have.
+- INV-2: A generated project contains working CI config for its
+  host's platform regardless of which host shim was applied.
+
+## Edge cases
+
+- EDGE-1: `just` missing in CI container → pipeline must install it
+  deterministically (pinned version, not "latest master").
+- EDGE-2: lychee compile slow in CI → cache; but cache miss (first
+  run) must still succeed, just slower.
+- EDGE-3: Woodpecker runs on PRs from forks with reduced secrets —
+  irrelevant now (no secrets), keep it true.
+
+## Architectural decisions
+
+- ADR-0001: CI configs live per-platform (`.woodpecker/` for Codeberg,
+  `.github/` for GitHub mirrors) and both call `just verify`; no
+  platform-specific check logic outside the Justfile.
+  - Context: single gate principle must survive multi-platform CI.
+  - Consequences: adding a third platform = one new thin config, zero
+    logic duplication; Justfile becomes the single place gate logic
+    can exist.
+
+## Non-goals
+
+- Branch protection / required status checks (Codeberg-side config —
+  separate discussion this session, no repo change needed yet).
+- Enforcement hooks for the isolation baseline.
+- Deploy steps, secrets, releases — not yet.
+
+## Open questions
+
+- Woodpecker version pinning of the base image tag (bookworm vs
+  trixie): default to bookworm for stability; revisit if lychee needs
+  newer toolchain.
+
+## Verification plan
+
+- `just verify` locally on this branch (lint + build + lychee over the
+  new yaml).
+- Real Woodpecker run after push; green required before merge.
+
+## Slice plan
+
+1. `.woodpecker/verify.yaml` + generator copy + README note → local
+   verify green → push → observe real CI run → merge.

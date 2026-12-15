@@ -33,7 +33,8 @@ directory.
     docs/BACKLOG.md      ideas/requirements not yet committed to a CR
     docs/SHORTCUTS.md    dated not-now ledger with revisit triggers
     skills/              the process as skill docs, not chat prompts
-    .github/workflows/   CI: runs `just verify` on push/PR
+    .github/workflows/   CI: GitHub Actions (used when mirroring to GitHub)
+    .woodpecker/         CI: Woodpecker — what Codeberg actually runs
     scripts/new-project.sh   the generator itself
 
 ## Self-hosting
