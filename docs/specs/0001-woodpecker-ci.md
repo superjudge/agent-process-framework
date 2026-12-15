@@ -99,6 +99,16 @@ never run.
   equally.
 - 2026-12-15: ADR-0002 amended for dual-forge `runs-on` matrix
   (details at ADR).
+- 2026-12-15: Process lesson from the GPL→MIT episode: license
+  irrevocability binds RECIPIENTS — rights attach to copies that were
+  conveyed, not to states of the repo. Since nothing was distributed
+  while the GPL LICENSE existed (no push, clone, or fork in that
+  window), the relicense is unconditional and no historical GPL
+  obligations survive. Rule going forward: irreversible-by-publication
+  decisions (licensing, releases, ADRs marked public) must be settled
+  BEFORE first push — after publication, license changes require
+  migration thinking (existing recipients keep their grants, relicense
+  = offer a new license, not withdraw the old).
 
 ## Open questions
 
