@@ -42,6 +42,22 @@ problem domain. Each will map to a test in the implementing slice.
 - EDGE-1:
 - EDGE-2:
 
+## Architectural decisions
+
+Any decision made here that binds future changes gets a global ADR number.
+Numbers are GLOBAL across all CRs, monotonically increasing: next number =
+1 + the highest ADR-nnnn anywhere in docs/ (grep for it; the review step
+checks this). Referenced later by id: `rg 'ADR-0007' docs/`.
+
+Format per decision:
+
+- ADR-0001: <imperative one-line decision, e.g. "Store sessions in Postgres,
+  not memory">
+  - Context: <what forced the choice>
+  - Consequences: <what this rules out, what it commits us to>
+
+Omit the section entirely if the CR makes no durable decisions.
+
 ## Non-goals
 
 Explicitly out of scope for THIS spec. Anything listed here that the

@@ -3,7 +3,7 @@
 # Usage: new-project.sh NAME HOST        (HOST: claude | opencode | antigravity)
 set -euo pipefail
 
-usage() { echo "usage: $0 NAME claude|opencode" >&2; exit 1; }
+usage() { echo "usage: $0 NAME claude|opencode|antigravity" >&2; exit 1; }
 [ $# -eq 2 ] || usage
 NAME=$1
 HOST=$2
@@ -19,9 +19,12 @@ DEST="$PWD/$NAME"
 [ -e "$DEST" ] && { echo "'$DEST' already exists" >&2; exit 1; }
 
 mkdir -p "$DEST"
-mkdir -p "$DEST/specs" "$DEST/plans"
-cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/SHORTCUTS.md" "$DEST/"
-cp -r "$SRC/specs/". "$DEST/specs/"
+mkdir -p "$DEST/docs/specs" "$DEST/docs/plans"
+cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$DEST/"
+cp "$SRC/docs/SHORTCUTS.md" "$DEST/docs/SHORTCUTS.md"
+cp -r "$SRC/docs/specs/". "$DEST/docs/specs/"
+cp -r "$SRC/docs/plans/". "$DEST/docs/plans/"
+[ -d "$SRC/.github" ] && cp -r "$SRC/.github" "$DEST/.github"
 cp -r "$SRC/skills/". "$DEST/skills/"
 
 # Host-specific shim

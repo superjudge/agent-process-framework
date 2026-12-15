@@ -19,11 +19,12 @@ verify: lint
     @just test
 
 test:
-    @echo "test: linkcheck placeholder — wire lychee or similar in specs/"
+    @command -v lychee >/dev/null && lychee --offline --no-progress . \
+      || echo "test: lychee not installed; skipping link check (cargo/brew install lychee)"
 
 # ---- Generator ----
 
 # Create a new project from this template, targeting one agent host.
-# Usage: just new NAME HOST      (HOST: claude | opencode)
+# Usage: just new NAME HOST      (HOST: claude | opencode | antigravity)
 new NAME HOST:
     @bash scripts/new-project.sh {{NAME}} {{HOST}}
