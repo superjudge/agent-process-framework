@@ -10,4 +10,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: extractions/setup-just@v2
+      # lychee (Rust link checker) for the test stage; cached cargo build
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/bin
+            ~/.cargo/registry
+            ~/.rustup
+          key: lychee-${{ runner.os }}
+      - run: cargo install lychee || true
       - run: just verify
