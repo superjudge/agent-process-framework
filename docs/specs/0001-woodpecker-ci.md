@@ -48,8 +48,9 @@ never run.
 
 - EDGE-1: `just` missing in CI container → pipeline must install it
   deterministically (pinned version, not "latest master").
-- EDGE-2: lychee compile slow in CI → cache; but cache miss (first
-  run) must still succeed, just slower.
+- EDGE-2: lychee in CI → use the pinned prebuilt static binary
+  (checksum-verified), not a source build; a checksum failure must
+  fail the pipeline.
 - EDGE-3: Woodpecker runs on PRs from forks with reduced secrets —
   irrelevant now (no secrets), keep it true.
 
@@ -62,6 +63,16 @@ never run.
   - Consequences: adding a third platform = one new thin config, zero
     logic duplication; Justfile becomes the single place gate logic
     can exist.
+- ADR-0002: Woodpecker is the primary CI for Codeberg; Forgejo Actions
+  compatibility with `.github/` workflows is treated as opportunistic
+  (it works, but hosted runners are labelled `codeberg-*` not
+  `ubuntu-latest` and are tightly capped, so we do not rely on it).
+  - Context: observed PR hang waiting for an `ubuntu-latest` runner;
+    Codeberg docs declare Woodpecker the recommended hosted CI.
+  - Consequences: `.woodpecker/verify.yaml` must stay the authoritative
+    gate on Codeberg; the GH workflow exists for mirrors only. CI-tool
+    installation in CI uses prebuilt release binaries over source
+    builds where available (speed + cap-friendliness).
 
 ## Non-goals
 
