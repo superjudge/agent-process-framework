@@ -143,12 +143,18 @@ working history has already exhibited:
 - No change to the four existing skills' structure beyond the two
   targeted additions.
 
-## Open questions
+## Amendments
 
-- Should the sizing ladder apply inside generated projects too, or
-  only to this repo's own process? → Resolution: AGENTS.md is copied
-  verbatim by the generator, so the ladder ships everywhere
-  automatically; no separate knob for now (decided, 2026-12-16).
+- 2026-12-16: Ruling — generator changes (CLAUDE.md shim lint fix,
+  README.md added to copy list) exceeded the CR's declared "no
+  generator edit needed" surface, discovered via smoke tests during
+  implementation. Why: both defects pre-dated this CR but were latent
+  (the shim never linted, README never shipped); fixing them here was
+  the cheapest correct path and matches the CR's intent that generated
+  projects carry the amended process docs. Cost-if-wrong: if the shim
+  fix is wrong, generated claude projects fail lint on first verify;
+  if README copying is unwanted, revert the one-line copy addition —
+  both are one-command reverts.
 
 ## Verification plan
 

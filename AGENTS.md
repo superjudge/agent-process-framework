@@ -78,8 +78,10 @@ ambiguity downward.
 
 **Step-up rule:** if work outgrows its chosen tier mid-flight —
 bigger than sized, or an escalator fires that wasn't visible at
-sizing time — stop, say so, re-size, ascend. Silent growth is a
-process violation.
+sizing time — stop, say so, and either re-size upward or (if the
+slice is nearly done and the fix is small) record a Ruling and
+finish the slice at its new reality. Silent growth is a process
+violation.
 
 When unsure between Tier 2 and doing nothing: write the mini-spec.
 That cost is near zero; a wrong guess on a big change is not.
