@@ -53,20 +53,37 @@ this file when the way you run sessions changes).
 
 Isolation mode: single
 
-## When a spec is required
+## Sizing: what a unit of work needs
 
-Write a numbered spec before implementing if ANY of these hold:
+Size the work **when the request arrives, before implementing**, choose
+the lowest tier that fits, and state your choice:
 
-- The change touches more than 3 files, or adds/modifies a public contract
-  (API route, exported function, schema, wire format, config surface).
-- The change introduces or alters an invariant (something that must always
-  be true).
-- You cannot say in two sentences what "done and correct" means for it.
-- The user or the ticket uses words like "redesign", "migration", "rework".
+- **Tier 1 — just do it.** Small, reversible, touches no contract and
+  no invariant. No artifact; implement, pass `verify`, done.
+- **Tier 2 — mini-spec.** One to a few files, or anything where "done
+  and correct" takes a couple of sentences to state. Write 5 lines in
+  the CR's chat or a note: Problem / Approach / Done-when. Implement
+  against it.
+- **Tier 3 — numbered CR spec.** Multi-file design work, or anything
+  the escalators catch (below). Full template.
 
-Otherwise: skip the spec, implement directly, and still pass `verify`.
+**Escalators override sizing.** Any change that adds/modifies a public
+contract (API route, exported function, schema, wire format, config
+surface), introduces or alters an invariant (something that must
+always be true), or is triggered by words like "redesign",
+"migration", "rework" is Tier 3 — regardless of how small it looks.
 
-When unsure: write a 5-line mini-spec (Problem / Approach / Done-when).
+Ambiguous between tiers → take the higher tier. Never resolve
+ambiguity downward.
+
+**Step-up rule:** if work outgrows its chosen tier mid-flight —
+bigger than sized, or an escalator fires that wasn't visible at
+sizing time — stop, say so, and either re-size upward or (if the
+slice is nearly done and the fix is small) record a Ruling and
+finish the slice at its new reality. Silent growth is a process
+violation.
+
+When unsure between Tier 2 and doing nothing: write the mini-spec.
 That cost is near zero; a wrong guess on a big change is not.
 
 ## The spec (see specs/0000-template.md)
@@ -83,10 +100,37 @@ Non-goals and open-questions sections exist for a reason: unresolved
 questions must not silently leak into implementation. If a spec hits an
 open question mid-implementation, stop and resolve it in the doc first.
 
+## Stop conditions
+
+Stop and ask the user before acting when any of these holds:
+
+1. **Irreversible or destructive operation** — anything that destroys
+   uncommitted work, rewrites published history, force-pushes, or
+   deletes data.
+2. **Security-sensitive action** — exposing credentials, widening
+   access, disabling a security check.
+3. **Out-of-worktree side effect** — touching files outside this
+   project (system config, other repos, user dotfiles), in any mode.
+4. **Spec so broken every path is a guess** — when following the CR
+   faithfully produces contradictory instructions or an open question
+   that blocks the slice, resolve the doc first; don't improvise.
+
+Everything else is decided and recorded as a Ruling (next section);
+these four are not yours to rule on.
+
 ## Implementation
 
 - Work in vertical slices: a thin end-to-end increment that ends with
   `just verify` green. Never a long unverifiable stretch.
+- **Ruling ledger:** a deviation from an approved CR that is needed
+  mid-slice is recorded in that CR's Amendments section *at the time
+  it is made* — date, what, why, cost-if-wrong. Rulings are
+  append-only; a wrong ruling is superseded by a later one, never
+  erased. A deviation without a ruling is a decision made in secret.
+- **Spikes:** exploratory throwaway work needs no CR, but is
+  quarantined — it never merges, and its artifacts disappear unless
+  the user explicitly promotes it (promotion = a new request through
+  the sizing ladder; the spike's work then starts fresh).
 - No TDD. Tests are written after/beside the code of the SAME slice,
   derived from the spec's edge-case and invariant list. Preference order:
   property/fuzz tests for invariants, example tests for edge cases.

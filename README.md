@@ -51,3 +51,11 @@ check), locally and in CI.
     just new my-project claude    # or: opencode | antigravity | lumo
 
 Then `cd my-project`, `git init`, and start at `skills/brainstorm-spec`.
+
+## Acknowledgments
+
+Several process concepts — the ruling ledger, enumerated stop
+conditions, the spike concept, and review-reception discipline — were
+adapted from [Superpowers](https://github.com/obra/superpowers)
+(MIT-licensed), reshaped for this project's spec/CR and
+externally-enforced-gate idiom.

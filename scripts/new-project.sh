@@ -22,7 +22,7 @@ DEST="$PWD/$NAME"
 
 mkdir -p "$DEST"
 mkdir -p "$DEST/docs/specs" "$DEST/docs/plans"
-cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/.gitignore" "$SRC/LICENSE" "$DEST/"
+cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/README.md" "$SRC/.gitignore" "$SRC/LICENSE" "$DEST/"
 sed -i "s/^Isolation mode: single$/Isolation mode: $MODE/" "$DEST/AGENTS.md"
 cp "$SRC/docs/SHORTCUTS.md" "$DEST/docs/SHORTCUTS.md"
 cp "$SRC/docs/BACKLOG.md" "$DEST/docs/BACKLOG.md"
@@ -35,7 +35,7 @@ cp -r "$SRC/skills/". "$DEST/skills/"
 # Host-specific shim
 case "$HOST" in
   claude)
-    printf '# Instructions live in AGENTS.md; this file only points there.\n@AGENTS.md\n' > "$DEST/CLAUDE.md"
+    printf '# Instructions live in AGENTS.md; this file only points there\n\n@AGENTS.md\n' > "$DEST/CLAUDE.md"
     ;;
   opencode)
     # OpenCode discovers AGENTS.md natively; no pointer needed.

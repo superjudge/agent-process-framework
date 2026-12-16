@@ -45,3 +45,26 @@ Findings only, each tied to a specific INV/EDGE/contract/non-goal item:
 
 No findings in a category → say so explicitly per category. A review that
 says "looks fine" without walking the lists did not happen.
+
+## Receiving findings (when your work is the diff under review)
+
+1. **READ** the full findings list before responding to any item.
+2. **VERIFY before implementing.** Locate each finding in the actual
+   code (`path:line`) or reproduce it. If you can't confirm the
+   finding is real, treat it as disputed, not accepted.
+3. **Respond per item, in order of severity** (blocking → simple →
+   complex). Confirmed findings get fixed and tested. Unconfirmed ones
+   get pushback: a technical statement of why ("fixing this as
+   suggested breaks INV-2 because …"), citing the CR where relevant.
+4. **Pushback is legitimate and expected** when a finding is wrong,
+   breaks something, conflicts with the CR, or violates YAGNI. Pushing
+   back is not resistance — it is review working. Never respond with
+   performative agreement ("You're absolutely right!", gratitude) —
+   agree because the finding is real, state why otherwise.
+5. **Dispute resolution:** factual disagreements ("this doesn't
+   actually contradict EDGE-3") are settled by the implementer and
+   recorded as a Ruling in the CR. Disagreements that change what gets
+   built go to the user. Neither side implements or rejects
+   unilaterally beyond that split.
+6. **Test every fix.** A fix without its test is not a fix. When done,
+   re-run `just verify` — the gate is not waived for review fixes.
