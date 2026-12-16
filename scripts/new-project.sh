@@ -35,7 +35,7 @@ cp -r "$SRC/skills/". "$DEST/skills/"
 # Host-specific shim
 case "$HOST" in
   claude)
-    printf '# Instructions live in AGENTS.md; this file only points there.\n@AGENTS.md\n' > "$DEST/CLAUDE.md"
+    printf '# Instructions live in AGENTS.md; this file only points there\n\n@AGENTS.md\n' > "$DEST/CLAUDE.md"
     ;;
   opencode)
     # OpenCode discovers AGENTS.md natively; no pointer needed.
