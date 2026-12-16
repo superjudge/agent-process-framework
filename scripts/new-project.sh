@@ -22,7 +22,7 @@ DEST="$PWD/$NAME"
 
 mkdir -p "$DEST"
 mkdir -p "$DEST/docs/specs" "$DEST/docs/plans"
-cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/.gitignore" "$SRC/LICENSE" "$DEST/"
+cp -r "$SRC/AGENTS.md" "$SRC/Justfile" "$SRC/README.md" "$SRC/.gitignore" "$SRC/LICENSE" "$DEST/"
 sed -i "s/^Isolation mode: single$/Isolation mode: $MODE/" "$DEST/AGENTS.md"
 cp "$SRC/docs/SHORTCUTS.md" "$DEST/docs/SHORTCUTS.md"
 cp "$SRC/docs/BACKLOG.md" "$DEST/docs/BACKLOG.md"
