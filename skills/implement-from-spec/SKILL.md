@@ -34,7 +34,22 @@ Each slice:
    - Tests never accumulate to the end. A slice is not done without them.
 5. **Run `just verify`.** Green or keep working. Definition of done is
    verify, not "I think it works".
-6. **Stop and report the slice to the user** before starting the next.
+6. **Ledger any deviation, now.** If reality forced you away from the
+   CR during this slice (a contract differed, an edge case couldn't be
+   met as written, a different mechanism had to be used), record a
+   **Ruling** in the CR's Amendments section before moving on:
+
+       - YYYY-MM-DD: Ruling — <what deviated> because <why>.
+         Cost-if-wrong: <what breaks if this is the wrong call>.
+
+   Rulings are append-only; a later ruling supersedes an earlier one
+   (say so explicitly). A deviation without a ruling is a decision
+   made in secret — the review step treats undisclosed drift as a
+   finding even when the code is good. If the deviation amounts to an
+   open question (the CR didn't anticipate this at all), stop and
+   resolve the doc first instead of ruling.
+7. **Stop and report the slice to the user** before starting the next.
+   Report includes any rulings made this slice.
 
 ## Finish
 
@@ -50,5 +65,7 @@ Each slice:
 - Passing verify by weakening a check instead of fixing code.
 - Silently resolving an open question mid-implementation instead of
   taking it back to the CR.
+- Making a mid-slice deviation without ledgering a Ruling — including
+  the "small" ones; size is not the criterion, secrecy is.
 - Building a contract nobody specified because "it was natural" — if
   two sides exist and the CR didn't fix it, stop.

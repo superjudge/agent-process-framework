@@ -1,0 +1,172 @@
+# AGENTS.md
+
+You are working in a project that follows a spec-driven process. These rules
+are canonical. Host-specific memory files (CLAUDE.md etc.) only point here;
+do not duplicate rules there.
+
+## Isolation mode
+
+This project's isolation mode is declared in `AGENTS.md` under the line
+`Isolation mode: <mode>` (set at project creation; change it by editing
+this file when the way you run sessions changes).
+
+**Both modes — universal baseline:**
+
+- Never commit directly to `main`. Every unit of work lives on a branch:
+  `cr/NNNN-short-title` for specced work, `chore/short-title` for small
+  changes. Branch from the current `main` tip.
+- `main` moves only via merging a branch whose `just verify` is green.
+  Local work on `main` is limited to pulling fast-forwards.
+- When the project has remote CI (any forge), merges into `main` go
+  through the forge's PR/merge mechanism so the required status check
+  applies. Local merge-to-main is only for repos without remote CI.
+- Branch lifecycle: a merged branch is deleted immediately
+  (`git branch -d`, or `git push origin --delete` if it was pushed);
+  deleted-after-merge is the default because the merge commit preserves
+  the history and a lingering branch invites stale-rebase confusion.
+  Exception: keep a branch only if it failed post-merge verification and
+  a follow-up fix CR is open — then rename the finding in the CR doc and
+  delete when that fix lands.
+- This cleanup is part of merging a CR, not an optional extra: the merge
+  isn't complete until the branch is gone (and the worktree, in worktree
+  mode).
+
+**Modes:**
+
+- **`single`** — one session at a time works in the main checkout, on a
+  branch per the baseline above. No worktree ceremony.
+- **`worktree`** — parallel sessions, one CR each: each CR's branch is
+  checked out in its own git worktree and the main checkout stays on
+  `main`, untouched. Conventions:
+  - Worktree path: `../<repo>-wt-<cr-number>` (e.g.
+    `../myproj-wt-0007`), created with
+    `git worktree add ../<repo>-wt-NNNN -b cr/NNNN-short-title`.
+  - One worktree per CR; close it when the CR merges
+    (`git worktree remove`, then delete the branch).
+  - The CR's `just verify` must pass **inside its worktree** (cold-cache
+    runs are part of the gate; if deps need a setup step, add it to a
+    `just setup` recipe so every fresh worktree is reproducible).
+  - Do not create files in another CR's worktree; coordinate via the CR
+    docs, not by touching each other's trees.
+  - Merge order: first verify-green CR merges, others rebase onto the new
+    `main` and re-verify before their own merge.
+
+Isolation mode: single
+
+## Sizing: what a unit of work needs
+
+Size the work **when the request arrives, before implementing**, choose
+the lowest tier that fits, and state your choice:
+
+- **Tier 1 — just do it.** Small, reversible, touches no contract and
+  no invariant. No artifact; implement, pass `verify`, done.
+- **Tier 2 — mini-spec.** One to a few files, or anything where "done
+  and correct" takes a couple of sentences to state. Write 5 lines in
+  the CR's chat or a note: Problem / Approach / Done-when. Implement
+  against it.
+- **Tier 3 — numbered CR spec.** Multi-file design work, or anything
+  the escalators catch (below). Full template.
+
+**Escalators override sizing.** Any change that adds/modifies a public
+contract (API route, exported function, schema, wire format, config
+surface), introduces or alters an invariant (something that must
+always be true), or is triggered by words like "redesign",
+"migration", "rework" is Tier 3 — regardless of how small it looks.
+
+Ambiguous between tiers → take the higher tier. Never resolve
+ambiguity downward.
+
+**Step-up rule:** if work outgrows its chosen tier mid-flight —
+bigger than sized, or an escalator fires that wasn't visible at
+sizing time — stop, say so, re-size, ascend. Silent growth is a
+process violation.
+
+When unsure between Tier 2 and doing nothing: write the mini-spec.
+That cost is near zero; a wrong guess on a big change is not.
+
+## The spec (see specs/0000-template.md)
+
+Numbered `NNNN-short-title.md` in `specs/`. Sections are mandatory and the
+invariants and edge-case sections MUST be enumerated lists, not prose —
+they are the checklist the review step walks.
+
+Status lifecycle: `draft → approved → implemented`. Editing an
+`implemented` spec is forbidden; open a new CR that supersedes it and mark
+the old one's Status line `superseded by NNNN`.
+
+Non-goals and open-questions sections exist for a reason: unresolved
+questions must not silently leak into implementation. If a spec hits an
+open question mid-implementation, stop and resolve it in the doc first.
+
+## Stop conditions
+
+Stop and ask the user before acting when any of these holds:
+
+1. **Irreversible or destructive operation** — anything that destroys
+   uncommitted work, rewrites published history, force-pushes, or
+   deletes data.
+2. **Security-sensitive action** — exposing credentials, widening
+   access, disabling a security check.
+3. **Out-of-worktree side effect** — touching files outside this
+   project (system config, other repos, user dotfiles), in any mode.
+4. **Spec so broken every path is a guess** — when following the CR
+   faithfully produces contradictory instructions or an open question
+   that blocks the slice, resolve the doc first; don't improvise.
+
+Everything else is decided and recorded as a Ruling (next section);
+these four are not yours to rule on.
+
+## Implementation
+
+- Work in vertical slices: a thin end-to-end increment that ends with
+  `just verify` green. Never a long unverifiable stretch.
+- **Ruling ledger:** a deviation from an approved CR that is needed
+  mid-slice is recorded in that CR's Amendments section *at the time
+  it is made* — date, what, why, cost-if-wrong. Rulings are
+  append-only; a wrong ruling is superseded by a later one, never
+  erased. A deviation without a ruling is a decision made in secret.
+- **Spikes:** exploratory throwaway work needs no CR, but is
+  quarantined — it never merges, and its artifacts disappear unless
+  the user explicitly promotes it (promotion = a new request through
+  the sizing ladder; the spike's work then starts fresh).
+- No TDD. Tests are written after/beside the code of the SAME slice,
+  derived from the spec's edge-case and invariant list. Preference order:
+  property/fuzz tests for invariants, example tests for edge cases.
+  Retro-fitting tests at the end is a violation of this process.
+- Contract first when two sides exist: agree the interface (types, schema,
+  endpoint signature) and stub both sides before filling either.
+
+## Verification
+
+- Definition of done = `just verify` passes. Nothing else counts.
+- `verify` runs: format check, lint with warnings denied, build, tests.
+  CI runs the identical command. Do not weaken checks to pass; fix the code.
+- Trivial changes (docs, comments) may use `just verify-light` if defined.
+
+## Review discipline
+
+Before merging, critique the diff **against the spec, not in general**:
+
+1. Walk the spec's invariant list; for each, ask "how could this diff
+   violate it?"
+2. Walk the edge-case list; for each, ask "is it handled, tested, or
+   deliberately excluded in the spec?"
+3. Check non-goals were actually not done.
+4. Anything found → fix, or amend the spec if the spec was wrong (then it
+   wasn't implemented yet; amend before marking `implemented`).
+
+Generic style comments are noise here; the linter owns style.
+
+## Post-merge retrospective (for escaped bugs)
+
+If a bug escapes to production/usage: write a short note in the relevant
+spec or `specs/retros/`, and — mandatory — convert the bug class into a
+mechanically-caught check: a new property test, a lint rule, an assert, or
+a `verify` stage. "We'll be more careful" is not an acceptable outcome.
+
+## Notes for agents
+
+- Do not invent file contents or claim verification you didn't run.
+- Run `just verify` yourself before declaring work done.
+- If the spec and reality conflict, the spec is updated first (status
+  rules above), then the code.
