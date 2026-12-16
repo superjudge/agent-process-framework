@@ -1,6 +1,6 @@
 # 0002 — Process improvements adopted from Superpowers
 
-Status: approved
+Status: implemented
 Date: 2026-12-16
 Author: Johan Liseborn
 
