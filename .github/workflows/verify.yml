@@ -9,7 +9,11 @@ on:
 
 jobs:
   verify:
+    name: verify
     runs-on: ubuntu-latest
+    concurrency:
+      group: verify-${{ github.ref }}
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
       - uses: extractions/setup-just@v2
