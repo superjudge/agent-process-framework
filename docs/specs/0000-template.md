@@ -69,8 +69,9 @@ or impossible row (do not duplicate those rows as bullets below):
 | EDGE-1 | happy        | edge         | `<expected outcome>`      |
 | EDGE-2 | invalid      | any          | `<rejected / impossible>` |
 
-- EDGE-1:
-- EDGE-2:
+For single-axis edge cases (or additional cases outside the table):
+
+- EDGE-3:
 
 ## Architectural decisions
 
@@ -112,7 +113,11 @@ Closed `Status` vocabulary: `pending | verified | excluded`.
 - `Enforced at`: `path:line`, type/enum definition, runtime guard, or (for
   doc/process CRs) normative doc/script path.
 - `Verified by`: any mechanical check in `just verify` (property/fuzz/example
-  test, compile-time type check in `build`, lint rule, or gate check).
+  test, compile-time type check in `build`, lint rule, or gate check), or —
+  for doc/process CRs where no automated gate check applies — a concrete
+  file/diff check or pre-approved manual smoke check independently audited
+  during `spec-review`. For `excluded` rows, record the exclusion rationale
+  (and Ruling ref if added mid-implementation) in this column.
 - `excluded`: valid only if pre-approved in this section or backed by a dated
   Ruling in `## Amendments` (never for an unimplemented requirement).
 

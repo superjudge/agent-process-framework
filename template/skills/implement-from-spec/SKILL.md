@@ -44,10 +44,13 @@ Each slice:
    Record `Enforced at`, `Verified by`, and `Status` (`verified` or
    pre-approved `excluded`) for every ID covered in this slice:
    - Transitioning `pending → verified` (backed by a test, compile-time
-     type check in `build`, lint rule, or gate check in `just verify`)
-     requires no Ruling.
+     type check in `build`, lint rule, or gate check in `just verify` —
+     or, for doc/process CRs, a concrete file/diff check or pre-approved
+     manual smoke check actually run in this slice) requires no Ruling.
+     Never cite a review step that has not run yet.
    - Marking a previously planned check `excluded` mid-slice requires a
-     dated Ruling in `## Amendments` (`CR-0002 INV-4`). Skipping a
+     dated Ruling in `## Amendments` (`CR-0002 INV-4`), and the exclusion
+     rationale (plus Ruling ref) goes in `Verified by`. Skipping a
      required behavior is never a valid `excluded` status.
 5. **Run `just verify`.** Green or keep working. Definition of done is
    verify, not "I think it works".

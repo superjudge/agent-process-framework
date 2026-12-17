@@ -253,6 +253,21 @@ excluded`), expressed in plain Markdown with no custom DSL.
 
 None.
 
+## Amendments
+
+- 2026-12-17: Ruling — added a doc/process-CR carve-out to `Verified by` across
+  `docs/specs/0000-template.md`, `AGENTS.md`, `skills/implement-from-spec/SKILL.md`, and
+  `skills/spec-review/SKILL.md` (allowing concrete file/diff checks or pre-approved manual smoke
+  checks independently audited during `spec-review`, matching `Enforced at`'s existing doc/process
+  carve-out), because CR-0005's fresh `spec-review` showed that requiring every row to map strictly
+  to `just verify` broke doc-only CRs and encouraged premature `"spec-review"` claims.
+  Cost-if-wrong: low — applies strictly to doc/process CRs; code CRs still require mechanical checks
+  in `just verify`.
+- 2026-12-17: Ruling — `EDGE-6` cites `.lumo/plugin.json` shorthand, whereas
+  `scripts/new-project.sh:67-69` emits `.lumo/plugins/project-process/plugin.json` and
+  `.lumo/config.json`. Verified against the actual emitted path in the 4-host `/tmp` smoke test.
+  Cost-if-wrong: none — typo in spec text only; generator path unchanged.
+
 ## Verification
 
 - `just verify` green (`fmt`, `lint`, `build`, `test`) confirming formatting, markdownlint,
@@ -260,25 +275,26 @@ None.
   and offline link checking.
 - 4-host generator smoke test in `/tmp` verifying `INV-6` / `EDGE-6` (including Lumo JSON validity
   for `HOST=lumo`).
-- Spec-review walk verifying `INV-1`..`INV-6` and `EDGE-1`..`EDGE-7` against the branch diff.
+- Fresh read-only `spec-review` subagent critique verifying `INV-1`..`INV-6` and `EDGE-1`..`EDGE-7`
+  against the branch diff.
 
 ### Traceability
 
-| ID     | Enforced at (type/guard/code)                                                                      | Verified by (test/check)                                                                   | Status   |
-| ------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------- |
-| INV-1  | `scripts/check-template-sync.sh`, `scripts/sync-template.sh`                                       | `just verify` (`build` stage recursive diff across `template/` and `.agents/skills/`)      | verified |
-| INV-2  | `AGENTS.md` (`## Sizing`)                                                                          | `git diff main -- AGENTS.md` confirms Tier 1 & Tier 2 rules untouched                      | verified |
-| INV-3  | `AGENTS.md` (`## The spec`), `docs/specs/0000-template.md` (`Domain model & state`, `ADRs`)        | `just verify` + spec-review walk confirming both sections documented as omittable          | verified |
-| INV-4  | `AGENTS.md`, `skills/{brainstorm-spec,falsify-spec,implement-from-spec,spec-review}/SKILL.md`      | Fresh `spec-review` audit confirming end-to-end lifecycle & post-review `implemented` flip | verified |
-| INV-5  | `AGENTS.md` (`## The spec`), `skills/implement-from-spec/SKILL.md`, `skills/spec-review/SKILL.md`  | Fresh `spec-review` audit confirming `pending → verified` vs. Ruling-backed `excluded`     | verified |
-| INV-6  | `template/` synced from live canon, `scripts/new-project.sh`                                       | 4-host `/tmp` smoke test (`claude`, `opencode`, `antigravity`, `lumo`) + `just verify`     | verified |
-| EDGE-1 | `docs/specs/0000-template.md` (`Domain model & state`, `Traceability`)                             | `just verify` + CR-0005 itself omits `Domain model & state` and `TR-*`                     | verified |
-| EDGE-2 | `skills/falsify-spec/SKILL.md`, `skills/spec-review/SKILL.md`                                      | Fresh `spec-review` audit confirming single-context critic-pass fallback in both skills    | verified |
-| EDGE-3 | `skills/brainstorm-spec/SKILL.md` (Step 4)                                                         | Fresh `spec-review` audit confirming `Open questions`, rebuttal presentation, 2-pass cap   | verified |
-| EDGE-4 | `AGENTS.md` (`## The spec`), `skills/implement-from-spec/SKILL.md` (Step 4), `skills/spec-review`  | Fresh `spec-review` audit confirming no-Ruling `verified` vs. Ruling-required `excluded`   | verified |
-| EDGE-5 | `docs/specs/0000-template.md` (`Traceability`), `skills/implement-from-spec`, `skills/spec-review` | Fresh `spec-review` audit confirming compile-time `build` type checks count as `verified`  | verified |
-| EDGE-6 | `template/` (5 skills, updated `AGENTS.md` & `0000-template.md`), `template/lumo/*.json`           | 4-host `/tmp` smoke test + Python `json.load` on `lumo` JSON + non-lumo `.lumo` absence    | verified |
-| EDGE-7 | `skills/spec-review/SKILL.md` (Step 4)                                                             | Fresh `spec-review` audit confirming pre-CR-0005 `approved` CR grandfathering rule         | verified |
+| ID     | Enforced at (type/guard/code)                                                                   | Verified by (test/check)                                                                                                  | Status   |
+| ------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------- |
+| INV-1  | `scripts/check-template-sync.sh`, `scripts/sync-template.sh`                                    | `just verify` (`build` stage recursive diff across `template/` and `.agents/skills/`)                                     | verified |
+| INV-2  | `AGENTS.md` (`## Sizing`)                                                                       | `git diff main -- AGENTS.md` (`## Sizing` untouched; zero Tier 1/2 edits)                                                 | verified |
+| INV-3  | `AGENTS.md:91-93`, `docs/specs/0000-template.md:30-32,88`                                       | Direct diff check (`Domain model & state` and `ADRs` explicitly omittable) + `just verify`                                | verified |
+| INV-4  | `AGENTS.md:100-114`, `skills/{brainstorm-spec,falsify-spec,implement-from-spec,spec-review}`    | Direct lifecycle diff check (read-only `falsify-spec`, `approved` preserved until post-review flip) + fresh `spec-review` | verified |
+| INV-5  | `AGENTS.md:104-114`, `docs/specs/0000-template.md:109-121`, `skills/implement-from-spec:43-55`  | Direct diff check (`pending → verified` no Ruling; mid-slice `excluded` requires Ruling; `implemented` frozen)            | verified |
+| INV-6  | `template/` synced from live canon, `scripts/new-project.sh`                                    | 4-host `/tmp` smoke test (`claude`, `opencode`, `antigravity`, `lumo`) + `just verify`                                    | verified |
+| EDGE-1 | `docs/specs/0000-template.md` (`Domain model & state`, `Traceability`)                          | `just verify` + CR-0005 itself omits `Domain model & state` and `TR-*` rows                                               | verified |
+| EDGE-2 | `skills/falsify-spec/SKILL.md:16-20`, `skills/spec-review/SKILL.md:12-14`                       | Direct file check confirming explicit single-context critic-pass fallback in both skills                                  | verified |
+| EDGE-3 | `skills/brainstorm-spec/SKILL.md:47-59`                                                         | Direct file check confirming `Open questions`, rebuttal presentation, and 2-pass cap                                      | verified |
+| EDGE-4 | `AGENTS.md:104-111`, `skills/implement-from-spec/SKILL.md:43-55`, `skills/spec-review:43-49`    | Direct file check confirming no-Ruling `verified`, Ruling-required `excluded`, never for unimplemented behavior           | verified |
+| EDGE-5 | `docs/specs/0000-template.md:114-118`, `skills/implement-from-spec:36-48`, `skills/spec-review` | Direct file check confirming compile-time `build` type/exhaustiveness checks count as `verified`                          | verified |
+| EDGE-6 | `template/` (5 skills, updated `AGENTS.md` & `0000-template.md`), `template/lumo/*.json`        | 4-host `/tmp` smoke test + `json.load` on `.lumo/plugins/project-process/plugin.json` & `.lumo/config.json`               | verified |
+| EDGE-7 | `skills/spec-review/SKILL.md:40-43`                                                             | Direct file check confirming pre-CR-0005 `approved` CR grandfathering rule                                                | verified |
 
 ## Slice plan
 

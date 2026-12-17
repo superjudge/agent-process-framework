@@ -184,7 +184,8 @@ supported):
 3. Audit the CR's `## Verification` traceability table: zero `pending` rows;
    every ID maps to real mechanical verification in `just verify` (test,
    compile-time type/exhaustiveness check in `build`, lint rule, or gate
-   check) or a pre-approved / Ruling-backed `excluded` rationale.
+   check), a concrete doc/diff or pre-approved manual smoke check for
+   doc/process CRs, or a pre-approved / Ruling-backed `excluded` rationale.
 4. Check non-goals were actually not done.
 5. Anything found → fix, or amend the spec / record a Ruling before
    flipping Status to `implemented`.

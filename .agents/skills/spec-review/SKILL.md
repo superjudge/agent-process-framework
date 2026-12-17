@@ -26,7 +26,9 @@ order and actively attempt to **falsify** the implementation against each:
    input, forbidden state moves. Each `INV-n` and `TR-n` must be verified
    by a mechanical check in `just verify` (property/fuzz/example test,
    compile-time type/exhaustiveness check in `build`, lint rule, or gate
-   check) or have a valid exclusion. Unmapped and unexcluded = `FINDING`.
+   check), a concrete doc/diff or pre-approved manual smoke check for
+   doc/process CRs, or a valid exclusion. Unmapped and unexcluded =
+   `FINDING`.
 2. **Contracts (`Requires` / `Ensures` / `Unchanged`)** — verify the
    implemented interface matches pasted signatures exactly, and attempt
    to falsify preconditions, postconditions, and frame conditions
@@ -42,9 +44,11 @@ order and actively attempt to **falsify** the implementation against each:
    `## Verification plan` are grandfathered and audited directly against
    their `INV-n`/`EDGE-n` lists): confirm every `INV-n`, `TR-n`, and
    `EDGE-n` has a non-`pending` row pointing to real enforcement and real
-   verification in `just verify`, or to a pre-approved / Ruling-backed
-   `excluded` rationale. Missing, `pending`, unbacked, or unledgered
-   `excluded` rows = `FINDING`.
+   verification (mechanical check in `just verify`, or concrete doc/diff
+   or pre-approved smoke check for doc/process CRs), or to a pre-approved
+   / Ruling-backed `excluded` rationale in `Verified by`. Missing,
+   `pending`, unbacked, premature, or unledgered `excluded` rows =
+   `FINDING`.
 5. **Non-goals** — did the diff do anything the CR listed as out of
    scope? Doing forbidden work is a `FINDING` even if the work is good.
 6. **Spec drift** — did reality force the code away from the CR without
