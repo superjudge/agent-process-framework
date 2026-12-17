@@ -43,6 +43,9 @@ hand-maintained carve-out — a pattern that predicts the next leak.
       the other four, matching AGENTS.md's documented pipeline); each
       recipe is `@echo` + exit 1, so an undefined gate FAILS LOUDLY
       rather than pretending to pass
+    - bare `just` prints the recipe listing (default recipe calling
+      `@just --list`); every recipe carries a description rendered by
+      `--list`, using ONE convention uniformly (inline `recipe: # desc`)
     - commented-out recipe blocks for common stacks (Rust: cargo fmt
       --check / clippy -- -D warnings / cargo test; Go: gofmt/go vet /
       go build ./... / go test ./...; TypeScript/Node: prettier+tsc /
@@ -164,7 +167,9 @@ add ordering ceremony for no additional guarantee.)
 
 1. Create `template/` mirroring the contract's tree (incl. moving
    `adapters/lumo/*` → `template/lumo/*` and deleting `adapters/`);
-   populate from live files; add `just sync-template` + gate check.
+   populate from live files; add `just sync-template` + gate check;
+   normalize the live Justfile's recipe descriptions to the single
+   inline-comment convention (fixing the mixed rendering).
 2. Rewrite `scripts/new-project.sh` to copy from `template/` only.
 3. Edge-case tests from the list; generator grep audit.
 4. Verify + full host smoke matrix → push → PR → merge.
