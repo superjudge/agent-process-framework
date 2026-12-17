@@ -16,7 +16,13 @@ lint:
     @npx --yes markdownlint-cli .
 
 build: # sanity/no-op for this markdown-only repo
-    @echo "build: markdown-only repo, nothing to compile"
+    @./scripts/check-template-sync.sh
+
+template-sync: # (internal) regenerate template/ staging copies from live files
+    @./scripts/sync-template.sh
+
+sync-template: template-sync
+    @echo "template/ synced from live files"
 
 verify: fmt # THE gate: fmt + lint + build + test; definition of done
     @just lint
@@ -32,6 +38,3 @@ test: # link-check all markdown (lychee, offline)
 
 new NAME HOST: # create a new project from this template
     @bash scripts/new-project.sh {{NAME}} {{HOST}}
-
-sync-template: # regenerate template/ staging copies from live files
-    @echo "TODO(CR-0003): implemented in slice 1"
