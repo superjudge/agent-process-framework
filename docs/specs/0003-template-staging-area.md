@@ -1,6 +1,6 @@
 # 0003 — Template staging area for the generator
 
-Status: implemented
+Status: superseded by 0006
 Date: 2026-12-16
 Author: Johan Liseborn
 

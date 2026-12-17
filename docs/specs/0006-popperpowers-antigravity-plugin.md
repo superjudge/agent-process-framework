@@ -523,6 +523,13 @@ Additional single-axis edge cases:
 
 None.
 
+## Amendments
+
+- 2026-12-17: Ruling — added `.prettierignore` excluding frozen implemented CRs `0004` and `0005`
+  because Prettier 3.8.1 flags one blank-line difference in each while `rules/AGENTS.md` and
+  `CR-0006 Non-goals` forbid editing implemented CRs. Cost-if-wrong: trivial one-file revert; all
+  active files remain strictly formatted and checked by `just fmt`.
+
 ## Verification
 
 - `just verify` green (`fmt` Prettier + `lint` markdownlint & `validate-plugin.mjs` + `build`
@@ -535,32 +542,32 @@ None.
 
 ### Traceability
 
-| ID      | Enforced at (type/guard/code)                                                             | Verified by (test/check)                                                                               | Status   |
-| ------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------- |
-| INV-1   |                                                                                           |                                                                                                        | pending  |
-| INV-2   | `rules/AGENTS.md` (10,678 B < 24,000 B), `scripts/validate-plugin.mjs` (`MAX_RULE_BYTES`) | `tests/validate-plugin.test.mjs` (`INV-2/EDGE-15`, `INV-2/Slice 1`)                                    | verified |
-| INV-3   | `hooks/lib/workspace.mjs`, `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs`            | `tests/hooks.test.mjs` (`INV-3/EDGE-1`, `INV-3/EDGE-12`, `INV-3/EDGE-13`)                              | verified |
-| INV-4   | `hooks/pre-tool-use.mjs` (`evaluatePreToolUse` emits only `force_ask` or `{}`)            | `tests/hooks.test.mjs` (`INV-4/EDGE-6`, `INV-4 property check`)                                        | verified |
-| INV-5   | `hooks/lib/workspace.mjs` (`resolveIsolationMode`), `hooks/pre-tool-use.mjs`              | `tests/hooks.test.mjs` (`INV-5/EDGE-2..5`, `INV-5/EDGE-7..8`)                                          | verified |
-| INV-6   | `skills/init-project/SKILL.md:31-76`                                                      | Direct doc check of `init-project` steps 3–6 + `tests/validate-plugin.test.mjs` frontmatter check      | verified |
-| INV-7   |                                                                                           |                                                                                                        | pending  |
-| INV-8   |                                                                                           |                                                                                                        | pending  |
-| EDGE-1  | `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs` (`!ws.marked` gate)                   | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-1`)                                                        | verified |
-| EDGE-2  | `hooks/pre-tool-use.mjs` (`ws.isolationMode !== "direct"`)                                | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-2`)                                                        | verified |
-| EDGE-3  | `hooks/pre-tool-use.mjs` (`evaluatePreToolUse`)                                           | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-3/EDGE-4`)                                                 | verified |
-| EDGE-4  | `hooks/lib/workspace.mjs` (`single` → `branch` alias)                                     | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-3/EDGE-4`)                                                 | verified |
-| EDGE-5  | `hooks/lib/workspace.mjs` (`isWorktree`), `hooks/pre-tool-use.mjs`                        | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-5`)                                                        | verified |
-| EDGE-6  | `hooks/pre-tool-use.mjs` (`destructiveKind`)                                              | `tests/hooks.test.mjs` (`CR-0006 INV-4/EDGE-6`)                                                        | verified |
-| EDGE-7  | `hooks/lib/workspace.mjs` (`invalidMode`), `hooks/session-start.mjs`                      | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-7/EDGE-8`)                                                 | verified |
-| EDGE-8  | `hooks/lib/workspace.mjs` (`rawIsolationMode === null`)                                   | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-7/EDGE-8`)                                                 | verified |
-| EDGE-9  | `hooks/pre-tool-use.mjs` (`splitShellSegments`, `isDryRun`)                               | `tests/hooks.test.mjs` (`CR-0006 EDGE-9`)                                                              | verified |
-| EDGE-10 | `hooks/pre-tool-use.mjs` (`extractGitInvocations`, subcommand value flags)                | `tests/hooks.test.mjs` (`CR-0006 EDGE-10`)                                                             | verified |
-| EDGE-11 | `hooks/pre-tool-use.mjs` (left-to-right `-C` accumulation)                                | `tests/hooks.test.mjs` (`CR-0006 EDGE-11`)                                                             | verified |
-| EDGE-12 | `hooks/lib/workspace.mjs` (`isGitRepo`/`branch: null`), `hooks/session-start.mjs`         | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-12`)                                                       | verified |
-| EDGE-13 | `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs` (stdin fail-open)                     | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-13`)                                                       | verified |
-| EDGE-14 | `skills/init-project/SKILL.md:31-63`                                                      | Direct doc check of `init-project` YAML-frontmatter/non-overwrite rules + `validate-plugin` skill test | verified |
-| EDGE-15 | `scripts/validate-plugin.mjs` (`validatePlugin`)                                          | `tests/validate-plugin.test.mjs` (`INV-1/INV-2/INV-7/EDGE-15`, `INV-7/EDGE-15`)                        | verified |
-| EDGE-16 | `templates/Justfile` (`FATAL:` loud-fail recipes)                                         | `tests/validate-plugin.test.mjs` (`CR-0006 EDGE-16`: temp-dir `just verify` fails loudly)              | verified |
+| ID      | Enforced at (type/guard/code)                                                             | Verified by (test/check)                                                                                | Status   |
+| ------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | -------- |
+| INV-1   | `.antigravity-plugin/plugin.json`, `hooks.json`, `scripts/validate-plugin.mjs`            | `tests/validate-plugin.test.mjs` (`INV-1/INV-7/INV-8` live repo + `INV-1/INV-2/INV-7/EDGE-15`)          | verified |
+| INV-2   | `rules/AGENTS.md` (10,678 B < 24,000 B), `scripts/validate-plugin.mjs` (`MAX_RULE_BYTES`) | `tests/validate-plugin.test.mjs` (`INV-2/EDGE-15`, `INV-2/Slice 1`)                                     | verified |
+| INV-3   | `hooks/lib/workspace.mjs`, `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs`            | `tests/hooks.test.mjs` (`INV-3/EDGE-1`, `INV-3/EDGE-12`, `INV-3/EDGE-13`)                               | verified |
+| INV-4   | `hooks/pre-tool-use.mjs` (`evaluatePreToolUse` emits only `force_ask` or `{}`)            | `tests/hooks.test.mjs` (`INV-4/EDGE-6`, `INV-4 property check`)                                         | verified |
+| INV-5   | `hooks/lib/workspace.mjs` (`resolveIsolationMode`), `hooks/pre-tool-use.mjs`              | `tests/hooks.test.mjs` (`INV-5/EDGE-2..5`, `INV-5/EDGE-7..8`)                                           | verified |
+| INV-6   | `skills/init-project/SKILL.md:31-76`                                                      | Direct doc check of `init-project` steps 3–6 + `tests/validate-plugin.test.mjs` frontmatter check       | verified |
+| INV-7   | `.agents/skills.json`, `scripts/validate-plugin.mjs` (`LEGACY_PATHS`)                     | `tests/validate-plugin.test.mjs` (`INV-7/EDGE-15`, `INV-1/INV-7/INV-8` live repo)                       | verified |
+| INV-8   | `hooks/**/*.mjs`, `scripts/validate-plugin.mjs`, `tests/*.test.mjs`, `Justfile`           | `just verify` (`node --check` + `node --test` + zero `package.json`) & `tests/validate-plugin.test.mjs` | verified |
+| EDGE-1  | `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs` (`!ws.marked` gate)                   | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-1`)                                                         | verified |
+| EDGE-2  | `hooks/pre-tool-use.mjs` (`ws.isolationMode !== "direct"`)                                | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-2`)                                                         | verified |
+| EDGE-3  | `hooks/pre-tool-use.mjs` (`evaluatePreToolUse`)                                           | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-3/EDGE-4`)                                                  | verified |
+| EDGE-4  | `hooks/lib/workspace.mjs` (`single` → `branch` alias)                                     | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-3/EDGE-4`)                                                  | verified |
+| EDGE-5  | `hooks/lib/workspace.mjs` (`isWorktree`), `hooks/pre-tool-use.mjs`                        | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-5`)                                                         | verified |
+| EDGE-6  | `hooks/pre-tool-use.mjs` (`destructiveKind`)                                              | `tests/hooks.test.mjs` (`CR-0006 INV-4/EDGE-6`)                                                         | verified |
+| EDGE-7  | `hooks/lib/workspace.mjs` (`invalidMode`), `hooks/session-start.mjs`                      | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-7/EDGE-8`)                                                  | verified |
+| EDGE-8  | `hooks/lib/workspace.mjs` (`rawIsolationMode === null`)                                   | `tests/hooks.test.mjs` (`CR-0006 INV-5/EDGE-7/EDGE-8`)                                                  | verified |
+| EDGE-9  | `hooks/pre-tool-use.mjs` (`splitShellSegments`, `isDryRun`)                               | `tests/hooks.test.mjs` (`CR-0006 EDGE-9`)                                                               | verified |
+| EDGE-10 | `hooks/pre-tool-use.mjs` (`extractGitInvocations`, subcommand value flags)                | `tests/hooks.test.mjs` (`CR-0006 EDGE-10`)                                                              | verified |
+| EDGE-11 | `hooks/pre-tool-use.mjs` (left-to-right `-C` accumulation)                                | `tests/hooks.test.mjs` (`CR-0006 EDGE-11`)                                                              | verified |
+| EDGE-12 | `hooks/lib/workspace.mjs` (`isGitRepo`/`branch: null`), `hooks/session-start.mjs`         | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-12`)                                                        | verified |
+| EDGE-13 | `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs` (stdin fail-open)                     | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-13`)                                                        | verified |
+| EDGE-14 | `skills/init-project/SKILL.md:31-63`                                                      | Direct doc check of `init-project` YAML-frontmatter/non-overwrite rules + `validate-plugin` skill test  | verified |
+| EDGE-15 | `scripts/validate-plugin.mjs` (`validatePlugin`)                                          | `tests/validate-plugin.test.mjs` (`INV-1/INV-2/INV-7/EDGE-15`, `INV-7/EDGE-15`)                         | verified |
+| EDGE-16 | `templates/Justfile` (`FATAL:` loud-fail recipes)                                         | `tests/validate-plugin.test.mjs` (`CR-0006 EDGE-16`: temp-dir `just verify` fails loudly)               | verified |
 
 ## Slice plan
 

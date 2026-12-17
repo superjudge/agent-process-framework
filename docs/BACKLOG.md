@@ -9,14 +9,10 @@ gain weight graduate: move them into a CR (docs/specs/) and delete the
 line here, noting the CR number. Items that lose relevance get deleted
 outright, no ceremony.
 
-Items sourced from a retrospective (skills/retrospective) that are
-check-adding work land in SHORTCUTS.md instead when they're debt payment;
-here when they're new capability.
+Items sourced from a retrospective (`skills/retrospective`) that are
+check-adding work land in `docs/SHORTCUTS.md` instead when they're debt
+payment; here when they're new capability.
 
 ## Entries
 
 <!-- one line per item, oldest last; format: - <idea> (context: <why>) -->
-
-- Integrate generator smoke tests into `just verify` itself (a smoke
-  test that catches template bugs but isn't part of the gate gets
-  forgotten — evidenced by the specs-leak bug surviving months).

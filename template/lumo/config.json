@@ -1,5 +1,0 @@
-{
-  "plugins": {
-    "project-process": { "path": ".lumo/plugins/project-process" }
-  }
-}

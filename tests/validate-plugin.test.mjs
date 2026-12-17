@@ -256,3 +256,17 @@ test("CR-0006 EDGE-16: templates/Justfile fails loudly on just verify until conf
     },
   );
 });
+
+test("CR-0006 INV-1/INV-7/INV-8: validatePlugin passes on live repository root with zero npm deps", () => {
+  const res = validatePlugin(REPO_ROOT);
+  assert.equal(
+    res.ok,
+    true,
+    `Live repo validation failed: ${res.errors.join("; ")}`,
+  );
+  assert.equal(
+    fs.existsSync(path.join(REPO_ROOT, "package.json")),
+    false,
+    "Repo must not introduce package.json runtime dependencies",
+  );
+});

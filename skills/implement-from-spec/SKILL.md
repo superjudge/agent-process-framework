@@ -1,6 +1,9 @@
 ---
 name: implement-from-spec
-description: Implement a CR slice by slice per the project process. Use when working from an approved spec in docs/specs/. Don't use for changes with no spec (sizing rules in AGENTS.md decide).
+description: >-
+  Implement a CR slice by slice per the project process. Use when working from
+  an approved spec in docs/specs/. Don't use for changes with no spec (sizing
+  rules in rules/AGENTS.md decide).
 ---
 
 # Implement from spec
@@ -59,8 +62,10 @@ Each slice:
    met as written, a different mechanism had to be used), record a
    **Ruling** in the CR's Amendments section before moving on:
 
-       - YYYY-MM-DD: Ruling — <what deviated> because <why>.
-         Cost-if-wrong: <what breaks if this is the wrong call>.
+   ```text
+   - YYYY-MM-DD: Ruling — <what deviated> because <why>.
+     Cost-if-wrong: <what breaks if this is the wrong call>.
+   ```
 
    Rulings are append-only; a later ruling supersedes an earlier one
    (say so explicitly). A deviation without a ruling is a decision

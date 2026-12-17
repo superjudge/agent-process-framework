@@ -1,0 +1,3 @@
+# Frozen implemented CRs (immutable per rules/AGENTS.md; pre-Prettier-3.8.1 formatting)
+docs/specs/0004-process-and-template-consistency.md
+docs/specs/0005-semi-formal-specs-and-falsification.md

@@ -35,14 +35,14 @@ exists because the process already failed once.
    - a new stage in `just verify` (whole-class gate)
    - a template edit (if the CR template itself was deficient — e.g.
      this escaped because a section is routinely left empty, tighten
-     its guidance in `docs/specs/0000-template.md`)
+     its guidance in [spec-template.md](../../templates/spec-template.md))
 
 3. **Implement the catch now** — in this same session, verified green
    via `just verify`. A retro whose check is "TODO" is not done.
 
 4. **Feed back to the process.** If the escape reveals a process bug
-   (not a code bug), propose the change to AGENTS.md / skills / template
-   in the retro file, and apply it if the user agrees.
+   (not a code bug), propose the change to `rules/AGENTS.md` / `skills/` /
+   `templates/` in the retro file, and apply it if the user agrees.
 
 ## Anti-patterns
 
