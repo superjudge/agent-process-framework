@@ -1,6 +1,6 @@
 # 0006 — Popperpowers native Antigravity plugin architecture
 
-Status: approved
+Status: implemented
 Date: 2026-12-17
 Author: Johan Liseborn
 
@@ -549,7 +549,7 @@ None.
 | INV-3   | `hooks/lib/workspace.mjs`, `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs`            | `tests/hooks.test.mjs` (`INV-3/EDGE-1`, `INV-3/EDGE-12`, `INV-3/EDGE-13`)                               | verified |
 | INV-4   | `hooks/pre-tool-use.mjs` (`evaluatePreToolUse` emits only `force_ask` or `{}`)            | `tests/hooks.test.mjs` (`INV-4/EDGE-6`, `INV-4 property check`)                                         | verified |
 | INV-5   | `hooks/lib/workspace.mjs` (`resolveIsolationMode`), `hooks/pre-tool-use.mjs`              | `tests/hooks.test.mjs` (`INV-5/EDGE-2..5`, `INV-5/EDGE-7..8`)                                           | verified |
-| INV-6   | `skills/init-project/SKILL.md:31-76`                                                      | Direct doc check of `init-project` steps 3–6 + `tests/validate-plugin.test.mjs` frontmatter check       | verified |
+| INV-6   | `skills/init-project/SKILL.md:32-77`                                                      | Direct doc check of `init-project` steps 3–6 + `tests/validate-plugin.test.mjs` frontmatter check       | verified |
 | INV-7   | `.agents/skills.json`, `scripts/validate-plugin.mjs` (`LEGACY_PATHS`)                     | `tests/validate-plugin.test.mjs` (`INV-7/EDGE-15`, `INV-1/INV-7/INV-8` live repo)                       | verified |
 | INV-8   | `hooks/**/*.mjs`, `scripts/validate-plugin.mjs`, `tests/*.test.mjs`, `Justfile`           | `just verify` (`node --check` + `node --test` + zero `package.json`) & `tests/validate-plugin.test.mjs` | verified |
 | EDGE-1  | `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs` (`!ws.marked` gate)                   | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-1`)                                                         | verified |
@@ -565,7 +565,7 @@ None.
 | EDGE-11 | `hooks/pre-tool-use.mjs` (left-to-right `-C` accumulation)                                | `tests/hooks.test.mjs` (`CR-0006 EDGE-11`)                                                              | verified |
 | EDGE-12 | `hooks/lib/workspace.mjs` (`isGitRepo`/`branch: null`), `hooks/session-start.mjs`         | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-12`)                                                        | verified |
 | EDGE-13 | `hooks/session-start.mjs`, `hooks/pre-tool-use.mjs` (stdin fail-open)                     | `tests/hooks.test.mjs` (`CR-0006 INV-3/EDGE-13`)                                                        | verified |
-| EDGE-14 | `skills/init-project/SKILL.md:31-63`                                                      | Direct doc check of `init-project` YAML-frontmatter/non-overwrite rules + `validate-plugin` skill test  | verified |
+| EDGE-14 | `skills/init-project/SKILL.md:32-64`                                                      | Direct doc check of `init-project` YAML-frontmatter/non-overwrite rules + `validate-plugin` skill test  | verified |
 | EDGE-15 | `scripts/validate-plugin.mjs` (`validatePlugin`)                                          | `tests/validate-plugin.test.mjs` (`INV-1/INV-2/INV-7/EDGE-15`, `INV-7/EDGE-15`)                         | verified |
 | EDGE-16 | `templates/Justfile` (`FATAL:` loud-fail recipes)                                         | `tests/validate-plugin.test.mjs` (`CR-0006 EDGE-16`: temp-dir `just verify` fails loudly)               | verified |
 

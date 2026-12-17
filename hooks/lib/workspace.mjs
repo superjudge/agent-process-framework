@@ -56,7 +56,7 @@ function parseAgentsFile(rootDir) {
         invalidMode: false,
       };
     }
-    const content = fs.readFileSync(agentsPath, "utf8");
+    const content = fs.readFileSync(agentsPath, "utf8").replace(/\r\n?/g, "\n");
     const marked = /^[ \t]*Process:[ \t]*popperpowers[ \t]*$/m.test(content);
     const modeMatch = content.match(/^[ \t]*Isolation mode:[ \t]*(.*)$/m);
     const rawIsolationMode = modeMatch ? modeMatch[1].trim() : null;

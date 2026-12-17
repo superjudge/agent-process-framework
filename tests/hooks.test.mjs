@@ -449,3 +449,23 @@ test("CR-0006 INV-4 property check: evaluatePreToolUse never emits decision: den
     2,
   );
 });
+
+test("CR-0006 INV-3: CRLF line endings in AGENTS.md detect Process: popperpowers and Isolation mode", (t) => {
+  const dir = makeTempDir();
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  initGitRepo(dir, {
+    agentsContent: "Process: popperpowers\r\nIsolation mode: branch\r\n",
+  });
+
+  const ws = detectWorkspace({ cwd: dir });
+  assert.equal(ws.marked, true);
+  assert.equal(ws.isolationMode, "branch");
+  assert.equal(ws.invalidMode, false);
+
+  const startRes = buildSessionStartResponse({ cwd: dir });
+  assert.equal(startRes.injectSteps.length, 1);
+  assert.equal(
+    evaluatePreToolUse(runCmdPayload(dir, 'git commit -m "crlf"')).decision,
+    "force_ask",
+  );
+});
