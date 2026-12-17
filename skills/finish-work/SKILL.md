@@ -62,9 +62,16 @@ Gather all four facts cleanly before presenting options:
 
 ### Step 3: Mode-specific finish actions
 
-- **`direct` mode on `main`/`master`:** Confirm fresh `just verify` is green; list any
-  `dirtyTrackedFiles` or `untrackedWorktreeFiles` and ask whether to commit or leave them (never
-  delete them); stop.
+- **Dirty tracked changes check (all non-discard flows):** If `dirtyTrackedFiles` is non-empty,
+  list those files and **STOP** before merging, pushing a PR, or finishing:
+  - In `direct` mode on `main`/`master`: list any `dirtyTrackedFiles` or
+    `untrackedWorktreeFiles` and ask whether to commit or leave them (never delete them); stop.
+  - In `branch`, `worktree`, detached `HEAD`, or `direct` non-`main` flows: ask the user whether to
+    commit, stash, or discard the tracked edits before proceeding so uncommitted work is never
+    omitted from a PR, leaked across a branch switch, or lost during worktree removal.
+- **`direct` mode on `main`/`master` (clean tracked tree):** Confirm fresh `just verify` is green;
+  if `untrackedWorktreeFiles` is non-empty, list them and ask whether to commit or leave them
+  (never delete them); stop.
 - **`direct` mode on a non-`main` branch or detached `HEAD`:** Follow the branch, PR, or detached
   rules below.
 - **`branch` or `worktree` mode on `main`/`master`:** **STOP** and refuse the finish-branch menu.
@@ -80,14 +87,20 @@ Gather all four facts cleanly before presenting options:
 - **Named feature branch when `hasRemoteCI === false`:** Confirm target base branch (`main` or
   `master`) and present 3 options:
   1. **Merge locally:**
-     1. Check `git -C <mainDir> status --porcelain`. If `main` has dirty edits, **STOP** and ask the
-        user before merging — never clobber `main`.
-     2. Record `<preMergeHead>` (`git -C <mainDir> rev-parse HEAD`).
-     3. Merge the feature branch into `main`, then **re-run `just verify` on merged `main`**.
-     4. If post-merge `just verify` fails: run `git -C <mainDir> reset --hard <preMergeHead>` so
-        `main` stays green, **STOP**, and keep both the feature branch and worktree for
-        investigation.
-     5. Only when post-merge `just verify` passes:
+     1. Ensure the target `<baseBranch>` checkout `<mainDir>` (`git worktree list` main checkout in
+        `worktree` mode, or `.` in `branch`/`direct` mode) has no uncommitted tracked edits via
+        `git -C <mainDir> status --porcelain --untracked-files=no`. If `<mainDir>` has dirty tracked
+        edits, **STOP** and ask the user before merging — never clobber `<baseBranch>`.
+     2. In `branch` or `direct` mode (single checkout), switch cleanly to `<baseBranch>` first
+        (`git checkout <baseBranch>`).
+     3. Record `<preMergeHead>` (`git -C <mainDir> rev-parse HEAD`, now confirmed on
+        `<baseBranch>`).
+     4. Merge the feature branch into `<baseBranch>` (`git -C <mainDir> merge <branch>`), then
+        **re-run `just verify` on merged `<baseBranch>`**.
+     5. If post-merge `just verify` fails: run `git -C <mainDir> reset --hard <preMergeHead>` so
+        `<baseBranch>` stays green (switching back to `<branch>` if helpful), **STOP**, and keep
+        both the feature branch and worktree for investigation.
+     6. Only when post-merge `just verify` passes:
         - In `branch` or `direct` mode: run `git branch -d <branch>`; warn and preserve any
           `untrackedWorktreeFiles`.
         - In `worktree` mode: if `untrackedWorktreeFiles` is non-empty, **STOP** before
@@ -97,8 +110,9 @@ Gather all four facts cleanly before presenting options:
   3. **Keep as-is.**
 - **Explicit discard path:** Runs **ONLY** on an explicit discard request confirmed by the user
   typing the exact word `'discard'`. Before running `git branch -D <branch>` or
-  `git worktree remove`, check `untrackedWorktreeFiles`: `'discard'` covers committed branch history
-  ONLY, never untracked files.
+  `git worktree remove`, check both `dirtyTrackedFiles` (in `worktree` mode, never pass `--force`
+  silently over dirty tracked edits) and `untrackedWorktreeFiles`: `'discard'` covers committed
+  branch history ONLY, never untracked files.
 
 ### Step 4: Iron never-committed-file safety rule
 

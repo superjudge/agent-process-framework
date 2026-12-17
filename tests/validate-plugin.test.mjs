@@ -272,62 +272,71 @@ test("CR-0006 INV-1/INV-7/INV-8: validatePlugin passes on live repository root w
   );
 });
 
-test("CR-0007 INV-1/EDGE-19: validatePlugin rejects broken, directory, and escaping relative links with file:line", () => {
+test("CR-0007 INV-1/EDGE-19: validatePlugin rejects broken, nested, directory, and escaping relative links with file:line", (t) => {
   const tmp = makeTempDir();
-  try {
-    createValidPluginFixture(tmp);
-    writeFile(
-      path.join(tmp, "skills", "init-project", "SKILL.md"),
-      [
-        "---",
-        "name: init-project",
-        "description: Initialize repository.",
-        "---",
-        "",
-        "Missing ref: [missing](references/missing.md)",
-        "Dir target: [dir](../../templates)",
-        "Root escape: [escape](../../../outside.md)",
-      ].join("\n"),
-    );
-    writeFile(
-      path.join(tmp, "rules", "AGENTS.md"),
-      "# Rules\n\nBad link: [typo](../templates/typo.md)\n",
-    );
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  createValidPluginFixture(tmp);
+  writeFile(
+    path.join(tmp, "skills", "init-project", "SKILL.md"),
+    [
+      "---",
+      "name: init-project",
+      "description: Initialize repository.",
+      "---",
+      "",
+      "Missing ref: [missing](references/missing.md)",
+      "Dir target: [dir](../../templates)",
+      "Root escape: [escape](../../../outside.md)",
+    ].join("\n"),
+  );
+  writeFile(
+    path.join(tmp, "skills", "init-project", "references", "guide.md"),
+    "# Guide\n\nNested broken ref: [nested](missing-nested.md)\n",
+  );
+  writeFile(
+    path.join(tmp, "rules", "AGENTS.md"),
+    "# Rules\n\nBad link: [typo](../templates/typo.md)\n",
+  );
 
-    const res = validatePlugin(tmp);
-    assert.equal(res.ok, false);
-    assert.ok(
-      res.errors.some((e) =>
-        e.includes("skills/init-project/SKILL.md:6: broken relative link"),
+  const res = validatePlugin(tmp);
+  assert.equal(res.ok, false);
+  assert.ok(
+    res.errors.some((e) =>
+      e.includes("skills/init-project/SKILL.md:6: broken relative link"),
+    ),
+    `Expected SKILL.md:6 error, got: ${res.errors.join("; ")}`,
+  );
+  assert.ok(
+    res.errors.some((e) =>
+      e.includes("skills/init-project/SKILL.md:7: broken relative link"),
+    ),
+    `Expected SKILL.md:7 directory error, got: ${res.errors.join("; ")}`,
+  );
+  assert.ok(
+    res.errors.some((e) =>
+      e.includes(
+        "skills/init-project/SKILL.md:8: relative link escapes plugin root",
       ),
-      `Expected SKILL.md:6 error, got: ${res.errors.join("; ")}`,
-    );
-    assert.ok(
-      res.errors.some((e) =>
-        e.includes("skills/init-project/SKILL.md:7: broken relative link"),
+    ),
+    `Expected SKILL.md:8 escape error, got: ${res.errors.join("; ")}`,
+  );
+  assert.ok(
+    res.errors.some((e) =>
+      e.includes(
+        "skills/init-project/references/guide.md:3: broken relative link",
       ),
-      `Expected SKILL.md:7 directory error, got: ${res.errors.join("; ")}`,
-    );
-    assert.ok(
-      res.errors.some((e) =>
-        e.includes(
-          "skills/init-project/SKILL.md:8: relative link escapes plugin root",
-        ),
-      ),
-      `Expected SKILL.md:8 escape error, got: ${res.errors.join("; ")}`,
-    );
-    assert.ok(
-      res.errors.some((e) =>
-        e.includes("rules/AGENTS.md:3: broken relative link"),
-      ),
-      `Expected rules/AGENTS.md:3 error, got: ${res.errors.join("; ")}`,
-    );
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
-  }
+    ),
+    `Expected references/guide.md:3 nested error, got: ${res.errors.join("; ")}`,
+  );
+  assert.ok(
+    res.errors.some((e) =>
+      e.includes("rules/AGENTS.md:3: broken relative link"),
+    ),
+    `Expected rules/AGENTS.md:3 error, got: ${res.errors.join("; ")}`,
+  );
 });
 
-test("CR-0007 EDGE-20: extractLocalMarkdownLinks ignores fences, inline code, external URLs, and anchors; strips titles & fragments", () => {
+test("CR-0007 EDGE-20: extractLocalMarkdownLinks ignores fences, inline code, external URLs, and anchors; strips titles & fragments", (t) => {
   const md = [
     "# Title",
     "",
@@ -353,35 +362,32 @@ test("CR-0007 EDGE-20: extractLocalMarkdownLinks ignores fences, inline code, ex
   assert.equal(extracted[1].line, 3);
 
   const tmp = makeTempDir();
-  try {
-    createValidPluginFixture(tmp);
-    writeFile(
-      path.join(tmp, "skills", "init-project", "references", "helper.md"),
-      "# Helper\n",
-    );
-    writeFile(
-      path.join(tmp, "skills", "init-project", "SKILL.md"),
-      [
-        "---",
-        "name: init-project",
-        "description: Initialize repository.",
-        "---",
-        "",
-        md,
-        "",
-        "Nested: [h](references/helper.md#heading 'helper title')",
-      ].join("\n"),
-    );
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  createValidPluginFixture(tmp);
+  writeFile(
+    path.join(tmp, "skills", "init-project", "references", "helper.md"),
+    "# Helper\n\nValid back-link: [skill](../SKILL.md)\n",
+  );
+  writeFile(
+    path.join(tmp, "skills", "init-project", "SKILL.md"),
+    [
+      "---",
+      "name: init-project",
+      "description: Initialize repository.",
+      "---",
+      "",
+      md,
+      "",
+      "Nested: [h](references/helper.md#heading 'helper title')",
+    ].join("\n"),
+  );
 
-    const res = validatePlugin(tmp);
-    assert.equal(
-      res.ok,
-      true,
-      `Expected valid links and ignored examples to pass: ${res.errors.join("; ")}`,
-    );
-  } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
-  }
+  const res = validatePlugin(tmp);
+  assert.equal(
+    res.ok,
+    true,
+    `Expected valid links and ignored examples to pass: ${res.errors.join("; ")}`,
+  );
 });
 
 test("CR-0007 INV-1/INV-2/INV-8: live repo contains all 8 skills, rules/AGENTS.md < 24 KB, and valid links", () => {
