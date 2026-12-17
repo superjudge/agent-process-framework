@@ -23,13 +23,13 @@ NNNN is one greater than the highest existing spec number in `specs/`
 
 3. **Fill the template honestly.** Every section exists for a downstream
    consumer:
-   - *Contracts* must contain real signatures/types — these get stubbed
+   - _Contracts_ must contain real signatures/types — these get stubbed
      on both sides before implementation fills either.
-   - *Invariants* must be enumerated, one per line, phrased so a property
+   - _Invariants_ must be enumerated, one per line, phrased so a property
      test could almost be derived mechanically.
-   - *Edge cases* likewise enumerated — each becomes a test.
-   - *Non-goals* protect the review step; put scope temptations here.
-   - *Open questions*: park unresolved things here, never silently.
+   - _Edge cases_ likewise enumerated — each becomes a test.
+   - _Non-goals_ protect the review step; put scope temptations here.
+   - _Open questions_: park unresolved things here, never silently.
      A spec cannot move to `approved` with open questions.
 
 4. **Present, don't just write.** Show the draft to the user with the

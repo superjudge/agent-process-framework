@@ -1,6 +1,6 @@
 # NNNN — Short title
 
-Status: draft          <!-- draft | approved | implemented | superseded by NNNN -->
+Status: draft <!-- draft | approved | implemented | superseded by NNNN -->
 Date: YYYY-MM-DD
 Author:
 

@@ -6,7 +6,7 @@ description: Critique a diff against its CR spec (invariants, edge cases, contra
 # Spec review
 
 Input: a diff (staged, branch, or described) plus its CR at
-`docs/specs/NNNN-…`. This is a *critique against the spec*, not a style
+`docs/specs/NNNN-…`. This is a _critique against the spec_, not a style
 review — the linter owns style.
 
 ## Procedure

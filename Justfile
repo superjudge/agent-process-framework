@@ -3,10 +3,13 @@
 # ---- Gate for THIS repo (markdown-only) ----
 
 # Format check / lint / build / test for a markdown-only project:
-#   fmt   : prettier check (once configured; see specs/)
+#   fmt   : prettier check over all markdown
 #   lint  : markdownlint over all markdown
 #   build : nothing to compile — checks AGENTS.md/Justfile sanity
 #   test  : link check across markdown
+
+fmt:
+    @npx --yes prettier --check .
 
 lint:
     @npx --yes markdownlint-cli .
@@ -14,7 +17,8 @@ lint:
 build:
     @echo "build: markdown-only repo, nothing to compile"
 
-verify: lint
+verify: fmt
+    @just lint
     @just build
     @just test
 

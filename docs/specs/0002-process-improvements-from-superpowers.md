@@ -11,15 +11,15 @@ session, 2026-12-16) surfaced four gaps in our process that our own
 working history has already exhibited:
 
 1. Mid-slice deviations from a spec are currently handled only at
-   review time ("spec drift" is a *finding*); there is no lightweight
-   discipline for recording a deviation *when it is made*, and session
+   review time ("spec drift" is a _finding_); there is no lightweight
+   discipline for recording a deviation _when it is made_, and session
    traces are not durable (compaction loses them).
 2. AGENTS.md never enumerates the conditions under which the agent must
    stop and ask the human; stop-worthy situations are implicit folklore.
 3. There is no sanctioned concept for exploratory throwaway work; the
    process implicitly forces every experiment through CR ceremony or
    leaves it unsanctioned and dirty.
-4. There is no discipline for *receiving* review feedback; the observed
+4. There is no discipline for _receiving_ review feedback; the observed
    default agent behaviors (instant agreement, "You're absolutely
    right!", implementing before verifying the claim) degrade review
    into rubber-stamping.
@@ -103,11 +103,11 @@ working history has already exhibited:
   promote via the ladder as a new request; spike artifacts may be
   referenced but the CR work starts fresh.
 - EDGE-5: Reviewer and implementer disagree after pushback → resolve
-  by blast radius: if the disagreement is over a *finding of fact*
+  by blast radius: if the disagreement is over a _finding of fact_
   ("this contradicts EDGE-3", "this test doesn't cover INV-2"), the
   implementer decides and records the resolution as a ruling in the
   CR's Amendments section (same discipline as EDGE-3). If the
-  disagreement is over a *judgment call that changes what gets built*
+  disagreement is over a _judgment call that changes what gets built_
   (scope, a rejected finding the reviewer insists on, an in-flight
   design trade-off), the user arbitrates; neither party implements or
   rejects unilaterally.
