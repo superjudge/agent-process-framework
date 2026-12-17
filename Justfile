@@ -41,6 +41,6 @@ test:
 
 # ---- Generator ----
 
-[doc: "Create a new project from this template"]
-new NAME HOST:
-    @bash scripts/new-project.sh {{NAME}} {{HOST}}
+[doc: "Create a new project from this template (MODE: single | worktree)"]
+new NAME HOST MODE="single":
+    @bash scripts/new-project.sh {{NAME}} {{HOST}} {{MODE}}

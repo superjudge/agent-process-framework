@@ -1,6 +1,6 @@
 ---
 name: implement-from-spec
-description: Implement a CR slice by slice per the project process. Use when working from an approved spec in docs/specs/. Don't use for changes with no spec (threshold rules in AGENTS.md decide).
+description: Implement a CR slice by slice per the project process. Use when working from an approved spec in docs/specs/. Don't use for changes with no spec (sizing rules in AGENTS.md decide).
 ---
 
 # Implement from spec

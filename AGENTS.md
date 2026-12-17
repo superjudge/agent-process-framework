@@ -86,9 +86,9 @@ violation.
 When unsure between Tier 2 and doing nothing: write the mini-spec.
 That cost is near zero; a wrong guess on a big change is not.
 
-## The spec (see specs/0000-template.md)
+## The spec (see docs/specs/0000-template.md)
 
-Numbered `NNNN-short-title.md` in `specs/`. Sections are mandatory and the
+Numbered `NNNN-short-title.md` in `docs/specs/`. Sections are mandatory and the
 invariants and edge-case sections MUST be enumerated lists, not prose —
 they are the checklist the review step walks.
 
@@ -162,7 +162,7 @@ Generic style comments are noise here; the linter owns style.
 ## Post-merge retrospective (for escaped bugs)
 
 If a bug escapes to production/usage: write a short note in the relevant
-spec or `specs/retros/`, and — mandatory — convert the bug class into a
+spec or `docs/retros/`, and — mandatory — convert the bug class into a
 mechanically-caught check: a new property test, a lint rule, an assert, or
 a `verify` stage. "We'll be more careful" is not an acceptable outcome.
 

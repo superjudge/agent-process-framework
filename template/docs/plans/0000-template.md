@@ -1,6 +1,6 @@
 # NNNN — plan for CR-NNNN
 
-Linked CR: specs/NNNN-<short-title>.md
+Linked CR: docs/specs/NNNN-<short-title>.md
 Only for changes spanning multiple days or more than one slice; small CRs
 go straight to implementation.
 
