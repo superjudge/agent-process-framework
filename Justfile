@@ -7,34 +7,40 @@
 default:
     @just --list
 
-# Format-check all markdown (prettier --check)
+[doc: "Format-check all markdown (prettier --check)"]
 fmt:
     @npx --yes prettier --check .
 
-# Lint all markdown (markdownlint)
+[doc: "Lint all markdown (markdownlint)"]
 lint:
     @npx --yes markdownlint-cli .
 
-build: # sanity/no-op for this markdown-only repo
+[doc: "Gate-enforced drift check: template/ staging copies vs live files"]
+build:
     @./scripts/check-template-sync.sh
 
-template-sync: # (internal) regenerate template/ staging copies from live files
+[doc: "(internal) regenerate template/ staging copies from live files"]
+template-sync:
     @./scripts/sync-template.sh
 
+[doc: "Regenerate template/ staging copies from live files (sync)"]
 sync-template: template-sync
     @echo "template/ synced from live files"
 
-verify: fmt # THE gate: fmt + lint + build + test; definition of done
+[doc: "THE gate: fmt + lint + build + test; definition of done"]
+verify: fmt
     @just lint
     @just build
     @just test
 
-test: # link-check all markdown (lychee, offline)
+[doc: "Link-check all markdown (lychee, offline)"]
+test:
     @~/.cargo/bin/lychee --version >/dev/null 2>&1 || command -v lychee >/dev/null && \
       { ~/.cargo/bin/lychee --offline --no-progress . 2>/dev/null || lychee --offline --no-progress .; } \
       || echo "test: lychee not installed; skipping link check (cargo/brew install lychee)"
 
 # ---- Generator ----
 
-new NAME HOST: # create a new project from this template
+[doc: "Create a new project from this template"]
+new NAME HOST:
     @bash scripts/new-project.sh {{NAME}} {{HOST}}

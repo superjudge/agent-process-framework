@@ -45,7 +45,11 @@ hand-maintained carve-out — a pattern that predicts the next leak.
       rather than pretending to pass
     - bare `just` prints the recipe listing (default recipe calling
       `@just --list`); every recipe carries a description rendered by
-      `--list`, using ONE convention uniformly (inline `recipe: # desc`)
+      `--list`, using ONE convention uniformly: the `[doc: "…"]`
+      attribute (just ≥1.9; plain inline `#` comments on the recipe
+      line are NOT rendered by `--list` — this was verified
+      empirically and the spec corrected from its original
+      inline-comment assumption, ruling 2026-12-17)
     - commented-out recipe blocks for common stacks (Rust: cargo fmt
       --check / clippy -- -D warnings / cargo test; Go: gofmt/go vet /
       go build ./... / go test ./...; TypeScript/Node: prettier+tsc /
