@@ -1,7 +1,7 @@
 # Backlog
 
 Ideas, requirements, and observations not yet committed to a CR.
-Everything here is *candidate* work: writing it down implies no commitment
+Everything here is _candidate_ work: writing it down implies no commitment
 to do it, no schedule, and no owner.
 
 Lightweight on purpose — one line per item, optional context. Items that
@@ -16,3 +16,11 @@ here when they're new capability.
 ## Entries
 
 <!-- one line per item, oldest last; format: - <idea> (context: <why>) -->
+
+- Integrate generator smoke tests into `just verify` itself (a smoke
+  test that catches template bugs but isn't part of the gate gets
+  forgotten — evidenced by the specs-leak bug surviving months).
+- Document/decide what generated projects should contain from the
+  template repo's docs: templates only (current fix) vs. seed
+  examples — the README's "start at skills/brainstorm-spec" implies a
+  blank slate, which the fixed generator now honors.

@@ -123,8 +123,8 @@ these four are not yours to rule on.
 - Work in vertical slices: a thin end-to-end increment that ends with
   `just verify` green. Never a long unverifiable stretch.
 - **Ruling ledger:** a deviation from an approved CR that is needed
-  mid-slice is recorded in that CR's Amendments section *at the time
-  it is made* — date, what, why, cost-if-wrong. Rulings are
+  mid-slice is recorded in that CR's Amendments section _at the time
+  it is made_ — date, what, why, cost-if-wrong. Rulings are
   append-only; a wrong ruling is superseded by a later one, never
   erased. A deviation without a ruling is a decision made in secret.
 - **Spikes:** exploratory throwaway work needs no CR, but is

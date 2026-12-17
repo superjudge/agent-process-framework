@@ -48,6 +48,7 @@ Each slice:
    finding even when the code is good. If the deviation amounts to an
    open question (the CR didn't anticipate this at all), stop and
    resolve the doc first instead of ruling.
+
 7. **Stop and report the slice to the user** before starting the next.
    Report includes any rulings made this slice.
 
