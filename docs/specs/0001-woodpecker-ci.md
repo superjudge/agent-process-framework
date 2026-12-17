@@ -1,6 +1,6 @@
 # 0001 — Woodpecker CI on Codeberg + generator ships it
 
-Status: approved
+Status: implemented
 Date: 2026-12-15
 Author: Johan Liseborn
 
@@ -113,11 +113,15 @@ never run.
   migration thinking (existing recipients keep their grants, relicense
   = offer a new license, not withdraw the old).
 
+- 2026-12-17: Closed the base-image open question (`.woodpecker/verify.yaml`
+  uses `alpine:3.20` with apk + prebuilt static `lychee`). Also recorded that
+  `INV-2` and the generator CI-copy contract are superseded by CR-0003 and
+  CR-0004 (`ADR-0005`): generated projects intentionally do not ship CI
+  workflows because CI is stack-dependent and owned by the generated project.
+
 ## Open questions
 
-- Woodpecker version pinning of the base image tag (bookworm vs
-  trixie): default to bookworm for stability; revisit if lychee needs
-  newer toolchain.
+None. (Base image resolved to `alpine:3.20` in `.woodpecker/verify.yaml`.)
 
 ## Verification plan
 

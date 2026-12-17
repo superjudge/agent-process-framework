@@ -5,7 +5,7 @@ Notes Lumo Code keeps across sessions. Edit freely.
 ## Process orientation (seeded by the generator; AGENTS.md is the canon)
 
 This project follows the process rules in AGENTS.md at the repo root:
-spec-required threshold (by examples, not a bare number), spec lifecycle
+three-tier sizing ladder with automatic escalators, spec lifecycle
 draft→approved→implemented with amendment-CRs, vertical slices with tests
 written in the same slice (no TDD), exactly one merge gate = `just verify`,
 spec-critique review against the CR's invariant/edge-case lists, and

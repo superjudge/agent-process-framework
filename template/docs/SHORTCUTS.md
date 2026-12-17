@@ -1,17 +1,18 @@
-# Shortcut ledger
+# Shortcuts
 
-Decisions NOT to do something, recorded so they aren't re-litigated.
-A shortcut is a _dated "not now"_: the idea was considered, judged
-premature or wrong for the moment, and parked — with a trigger that
-reopens the question. Unlike backlog items (candidate work), shortcuts
-have explicitly decided AGAINST doing them for now.
+Accepted, dated, deliberate not-now items. Every entry has a reason why
+"later is okay" and a trigger that reopens it. An entry without a revisit
+trigger is a debt with no payoff date — don't write it down, fix it now.
 
-Format: `- YYYY-MM-DD: <what is not being done> — why; revisit when
-<trigger>`.
+## Format
 
-Entries are append-only; superseding an entry means adding a new one
-that references it (never editing or deleting the old).
+    ### SC-<n>: <title>
+
+    - Taken: YYYY-MM-DD, during <CR or context>
+    - Why now is wrong:
+    - Revisit when: <concrete trigger>
+    - Impact if never revisited: <worst case>
 
 ## Entries
 
-<!-- one line per entry, oldest last -->
+<!-- append entries below -->

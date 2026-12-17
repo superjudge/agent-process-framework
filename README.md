@@ -11,8 +11,10 @@ SPDX-License-Identifier: MIT
 
 - **Heavy front, light middle, automated back.** Heavy spec/brainstorm/design
   review; freeform implementation; verification is fully automated.
-- **Specs above a threshold only.** Trivial changes skip the spec workflow
-  (see AGENTS.md for the threshold, defined by examples not a number alone).
+- **Tiered sizing with escalators.** Requests are sized before implementation
+  into Tier 1 (just do it), Tier 2 (5-line mini-spec), or Tier 3 (numbered CR);
+  contract/invariant changes and redesign/migration/rework always escalate to
+  Tier 3 (see `AGENTS.md`).
 - **No TDD.** Tests are written after/beside implementation, derived from the
   spec's enumerated edge-case and invariant list. Property/fuzz testing is
   preferred for invariants.
@@ -29,26 +31,32 @@ SPDX-License-Identifier: MIT
 
 ## Layout
 
-    AGENTS.md            canonical process rules (hosts point here)
-    Justfile             self-verify + the `new` generator entrypoint
-    docs/specs/0000-template.md   the CR/spec template (numbered convention)
-    docs/plans/          per-CR slice plans for large changes (optional)
-    docs/BACKLOG.md      ideas/requirements not yet committed to a CR
-    docs/SHORTCUTS.md    dated not-now ledger with revisit triggers
-    skills/              the process as skill docs, not chat prompts
-    .github/workflows/   CI: GitHub Actions (used when mirroring to GitHub)
-    .woodpecker/         CI: Woodpecker — what Codeberg actually runs
-    scripts/new-project.sh   the generator itself
+    AGENTS.md                   canonical process rules (hosts point here)
+    Justfile                    self-verify + the `new` generator entrypoint
+    docs/specs/0000-template.md the CR/spec template (numbered convention)
+    docs/plans/                 per-CR slice plans for large changes (optional)
+    docs/BACKLOG.md             ideas/requirements not yet committed to a CR
+    docs/SHORTCUTS.md           dated not-now ledger with revisit triggers (`SC-<n>`)
+    skills/                     the process as skill docs, not chat prompts
+    .agents/skills/             Antigravity discovery mirror of `skills/` (gate-synced)
+    template/                   sole staging payload copied by the generator (CR-0003)
+    .github/workflows/          CI: GitHub Actions (primary on GitHub origin)
+    .woodpecker/                CI: Woodpecker (Codeberg fallback)
+    scripts/new-project.sh      the generator itself (reads `template/` only)
+    scripts/sync-template.sh    regenerates `template/` and `.agents/skills/` from live canon
+    scripts/check-template-sync.sh  gate drift check run by `just build`
 
 ## Self-hosting
 
 This repo runs its own process: changes of any substance get a numbered spec
-under `docs/specs/`, and `just verify` gates merges (markdownlint + link
-check), locally and in CI.
+under `docs/specs/`, and `just verify` gates merges (`fmt` + `lint` + `build` +
+`test`: prettier, markdownlint, template-sync drift check, and offline lychee
+link check), locally and in CI.
 
 ## Creating a project
 
-    just new my-project claude    # or: opencode | antigravity | lumo
+    just new my-project claude            # or: opencode | antigravity | lumo
+    just new my-project claude worktree   # optional 3rd arg: single (default) | worktree
 
 Then `cd my-project`, `git init`, and start at `skills/brainstorm-spec`.
 

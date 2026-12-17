@@ -6,7 +6,8 @@ trigger is a debt with no payoff date — don't write it down, fix it now.
 
 ## Format
 
-    ### SHORT-<n>: <title>
+    ### SC-<n>: <title>
+
     - Taken: YYYY-MM-DD, during <CR or context>
     - Why now is wrong:
     - Revisit when: <concrete trigger>

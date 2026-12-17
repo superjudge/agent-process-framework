@@ -1,13 +1,13 @@
 ---
 name: brainstorm-spec
-description: Run the brainstorm-to-spec workflow, producing a numbered CR under specs/ following specs/0000-template.md. Use when a change warrants a spec per AGENTS.md's threshold.
+description: Run the brainstorm-to-spec workflow, producing a numbered CR under docs/specs/ following docs/specs/0000-template.md. Use when a change warrants a spec per AGENTS.md's sizing ladder.
 ---
 
 # Brainstorm → Spec
 
-Produce `specs/NNNN-short-title.md` from `specs/0000-template.md`, where
-NNNN is one greater than the highest existing spec number in `specs/`
-(keep leading zeros, e.g. `0007`).
+Produce `docs/specs/NNNN-short-title.md` from `docs/specs/0000-template.md`,
+where NNNN is one greater than the highest existing spec number in
+`docs/specs/` (keep leading zeros, e.g. `0007`).
 
 ## Procedure
 
