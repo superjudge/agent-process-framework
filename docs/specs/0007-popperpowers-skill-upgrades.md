@@ -1,6 +1,6 @@
 # 0007 — Popperpowers skill upgrades and Superpowers adaptations
 
-Status: approved
+Status: implemented
 Date: 2026-12-17
 Author: Johan Liseborn
 
