@@ -1,6 +1,6 @@
 # 0003 — Template staging area for the generator
 
-Status: approved
+Status: implemented
 Date: 2026-12-16
 Author: Johan Liseborn
 
@@ -156,7 +156,29 @@ build stage, 2026-12-16. The build stage already runs unconditionally
 and "assemble artifacts" is its logical role; a separate stage would
 add ordering ceremony for no additional guarantee.)
 
-## Verification plan
+## Amendments
+
+Append-only. A deviation from this spec that is needed mid-slice is
+recorded here at the time it is made: date, what, why, cost-if-wrong.
+
+- 2026-12-17 — Recipe-description mechanism corrected: the spec said
+  "inline `recipe: # desc`"; reality (just 1.59, verified empirically)
+  is that `--list` renders only the `[doc: "…"]` attribute. Both
+  Justfiles rewritten to the attribute form; one uniform convention
+  preserved. Cost-if-wrong: none — the listing contract is met either
+  way; only the mechanism line changed.
+- 2026-12-17 — Mid-slice-1 execution slip: live AGENTS.md/skills/docs
+  templates were briefly `git mv`-ed INTO template/, contradicting
+  INV-2 (live = canon). Caught within the slice, restored; no commit
+  carried the wrong layout. Cost-if-wrong: had it landed, the sync
+  script would have had no source — detectable at first verify run.
+- 2026-12-17 — This chore branch absorbs the pre-CR generator fixes
+  (commit range 774004a…97daa66, originally chore/generator-specs-leak
+  scope): they are superseded by slice 2's wholesale rewrite and land
+  with this CR instead of a separate PR. Cost-if-wrong: branch name
+  understates content; merge commit preserves full history.
+
+## Verification evidence
 
 - `just verify` locally: sync check green on a synced tree.
 - Property-style check (manual this slice, scripted next): mutate a
