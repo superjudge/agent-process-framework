@@ -264,21 +264,21 @@ None.
 
 ### Traceability
 
-| ID     | Enforced at (type/guard/code)                                          | Verified by (test/check)                                               | Status   |
-| ------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- |
-| INV-1  |                                                                        |                                                                        | pending  |
-| INV-2  |                                                                        |                                                                        | pending  |
-| INV-3  |                                                                        |                                                                        | pending  |
-| INV-4  |                                                                        |                                                                        | pending  |
-| INV-5  |                                                                        |                                                                        | pending  |
-| INV-6  |                                                                        |                                                                        | pending  |
-| EDGE-1 | `docs/specs/0000-template.md` (`Domain model & state`, `Traceability`) | `just verify` + CR-0005 itself omits `Domain model & state` and `TR-*` | verified |
-| EDGE-2 |                                                                        |                                                                        | pending  |
-| EDGE-3 |                                                                        |                                                                        | pending  |
-| EDGE-4 |                                                                        |                                                                        | pending  |
-| EDGE-5 |                                                                        |                                                                        | pending  |
-| EDGE-6 |                                                                        |                                                                        | pending  |
-| EDGE-7 |                                                                        |                                                                        | pending  |
+| ID     | Enforced at (type/guard/code)                                                                      | Verified by (test/check)                                                                   | Status   |
+| ------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------- |
+| INV-1  | `scripts/check-template-sync.sh`, `scripts/sync-template.sh`                                       | `just verify` (`build` stage recursive diff across `template/` and `.agents/skills/`)      | verified |
+| INV-2  | `AGENTS.md` (`## Sizing`)                                                                          | `git diff main -- AGENTS.md` confirms Tier 1 & Tier 2 rules untouched                      | verified |
+| INV-3  | `AGENTS.md` (`## The spec`), `docs/specs/0000-template.md` (`Domain model & state`, `ADRs`)        | `just verify` + spec-review walk confirming both sections documented as omittable          | verified |
+| INV-4  | `AGENTS.md`, `skills/{brainstorm-spec,falsify-spec,implement-from-spec,spec-review}/SKILL.md`      | Fresh `spec-review` audit confirming end-to-end lifecycle & post-review `implemented` flip | verified |
+| INV-5  | `AGENTS.md` (`## The spec`), `skills/implement-from-spec/SKILL.md`, `skills/spec-review/SKILL.md`  | Fresh `spec-review` audit confirming `pending → verified` vs. Ruling-backed `excluded`     | verified |
+| INV-6  | `template/` synced from live canon, `scripts/new-project.sh`                                       | 4-host `/tmp` smoke test (`claude`, `opencode`, `antigravity`, `lumo`) + `just verify`     | verified |
+| EDGE-1 | `docs/specs/0000-template.md` (`Domain model & state`, `Traceability`)                             | `just verify` + CR-0005 itself omits `Domain model & state` and `TR-*`                     | verified |
+| EDGE-2 | `skills/falsify-spec/SKILL.md`, `skills/spec-review/SKILL.md`                                      | Fresh `spec-review` audit confirming single-context critic-pass fallback in both skills    | verified |
+| EDGE-3 | `skills/brainstorm-spec/SKILL.md` (Step 4)                                                         | Fresh `spec-review` audit confirming `Open questions`, rebuttal presentation, 2-pass cap   | verified |
+| EDGE-4 | `AGENTS.md` (`## The spec`), `skills/implement-from-spec/SKILL.md` (Step 4), `skills/spec-review`  | Fresh `spec-review` audit confirming no-Ruling `verified` vs. Ruling-required `excluded`   | verified |
+| EDGE-5 | `docs/specs/0000-template.md` (`Traceability`), `skills/implement-from-spec`, `skills/spec-review` | Fresh `spec-review` audit confirming compile-time `build` type checks count as `verified`  | verified |
+| EDGE-6 | `template/` (5 skills, updated `AGENTS.md` & `0000-template.md`), `template/lumo/*.json`           | 4-host `/tmp` smoke test + Python `json.load` on `lumo` JSON + non-lumo `.lumo` absence    | verified |
+| EDGE-7 | `skills/spec-review/SKILL.md` (Step 4)                                                             | Fresh `spec-review` audit confirming pre-CR-0005 `approved` CR grandfathering rule         | verified |
 
 ## Slice plan
 

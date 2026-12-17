@@ -5,7 +5,7 @@
   "hooks": [
     {
       "event": "user_prompt",
-      "command": "printf '{\"additional_context\":\"[project-process] Follow the process rules in AGENTS.md at the repo root: three-tier sizing ladder, spec lifecycle, slice discipline, tests-per-slice, just verify gate, spec-critique review, retrospectives.\"}\\n'",
+      "command": "printf '{\"additional_context\":\"[project-process] Follow the process rules in AGENTS.md at the repo root: three-tier sizing ladder, semi-formal specs + falsify-spec, spec lifecycle, types-guards-tests per slice + traceability, just verify gate, Popperian spec-review, retrospectives.\"}\\n'",
       "timeout_ms": 2000
     }
   ]
