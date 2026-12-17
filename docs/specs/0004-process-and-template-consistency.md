@@ -1,6 +1,6 @@
 # 0004 — Process, generator, and template consistency cleanup
 
-Status: approved
+Status: implemented
 Date: 2026-12-17
 Author: Johan Liseborn
 
