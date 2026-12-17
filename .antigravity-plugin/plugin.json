@@ -1,0 +1,23 @@
+{
+  "name": "popperpowers",
+  "displayName": "Popperpowers",
+  "version": "0.1.0",
+  "description": "Spec-driven development with lightweight formal contracts, Popperian falsification, and verification gates.",
+  "author": {
+    "name": "Johan Liseborn"
+  },
+  "homepage": "https://github.com/superjudge/agent-process-framework",
+  "repository": "https://github.com/superjudge/agent-process-framework",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "formal-methods",
+    "falsification",
+    "design-by-contract",
+    "workflows"
+  ],
+  "suggestedPrompts": [
+    "Initialize popperpowers in this repository",
+    "Let's spec a new feature or change request"
+  ]
+}
