@@ -21,6 +21,25 @@ signatures, types, schemas, error modes. Two-sided changes (backend/
 frontend, module/module) must fix the contract HERE before either side
 is implemented. Paste actual signatures, not descriptions of them.
 
+For non-trivial operations, include light behavioral clauses:
+
+- _Requires (Pre):_ what must hold before calling.
+- _Ensures (Post):_ what holds after calling.
+- _Unchanged (Frame):_ what state, files, or fields must NOT change.
+
+## Domain model & state
+
+Omit this section entirely if the change is stateless or purely structural.
+
+- **Vocabulary & predicates:** exact definitions of domain nouns and states
+  (no vague "active" or "valid" without a predicate).
+- **Initial state:** starting state of the entity or system.
+- **Transitions:** enumerate allowed `A → B` moves and explicitly disallowed
+  moves tagged `[FORBIDDEN]` in the same `TR-n` series so every transition is
+  traceable:
+  - TR-1: `<state A> → <state B>` on `<trigger>` (guard: `<condition>`)
+  - TR-2 [FORBIDDEN]: `<state X> → <state Y>` — `<why disallowed>`
+
 ## Invariants
 
 Things that must ALWAYS be true after this change, in any state, under
@@ -30,14 +49,25 @@ any input. Enumerated list — one statement per line, testable wording
 - INV-1:
 - INV-2:
 
-These become property/fuzz tests during implementation and the checklist
-during review.
+Encode invariants in types first, runtime guards/assertions second, and
+property/fuzz tests third. These become the checklist during review.
 
 ## Edge cases
 
 Enumerated list. Empty inputs, boundary values, concurrency/races,
 malformed input, partial failure, the weird-but-real cases from the
-problem domain. Each will map to a test in the implementing slice.
+problem domain. Each maps to a check in the implementing slice.
+
+When behavior depends on 2+ flags, roles, modes, or states, include a
+complete Markdown decision table (including impossible/forbidden rows) with
+an `ID` column assigning `EDGE-n` directly to each non-happy-path, boundary,
+or impossible row (do not duplicate those rows as bullets below):
+
+| ID     | Flag/State A | Flag/State B | Expected behavior         |
+| ------ | ------------ | ------------ | ------------------------- |
+| —      | happy        | happy        | normal path               |
+| EDGE-1 | happy        | edge         | `<expected outcome>`      |
+| EDGE-2 | invalid      | any          | `<rejected / impossible>` |
 
 - EDGE-1:
 - EDGE-2:
@@ -51,10 +81,9 @@ checks this). Referenced later by id: `rg 'ADR-0007' docs/`.
 
 Format per decision:
 
-- ADR-0001: <imperative one-line decision, e.g. "Store sessions in Postgres,
-  not memory">
-  - Context: <what forced the choice>
-  - Consequences: <what this rules out, what it commits us to>
+- ADR-0001: `<imperative one-line decision, e.g. "Store sessions in Postgres, not memory">`
+  - Context: `<what forced the choice>`
+  - Consequences: `<what this rules out, what it commits us to>`
 
 Omit the section entirely if the CR makes no durable decisions.
 
@@ -69,8 +98,29 @@ Unresolved items. None may remain by the time status moves to
 `approved`; resolve each in this doc (decision + rationale) or split
 into a new spec.
 
-## Verification plan
+## Verification
 
 What `just verify` will exercise for this change: which property tests,
-which edge-case tests, any new lint/check the retrospective obligation
-suggests.
+edge-case tests, static type/exhaustiveness checks, or new lint/gate
+stages the retrospective obligation suggests.
+
+### Traceability
+
+Populate row-by-row in the implementing slice while Status is `approved`.
+Closed `Status` vocabulary: `pending | verified | excluded`.
+
+- `Enforced at`: `path:line`, type/enum definition, runtime guard, or (for
+  doc/process CRs) normative doc/script path.
+- `Verified by`: any mechanical check in `just verify` (property/fuzz/example
+  test, compile-time type check in `build`, lint rule, or gate check).
+- `excluded`: valid only if pre-approved in this section or backed by a dated
+  Ruling in `## Amendments` (never for an unimplemented requirement).
+
+Zero `pending` rows may remain when `spec-review` completes. Omit `TR-*`
+rows if `## Domain model & state` was omitted.
+
+| ID     | Enforced at (type/guard/code) | Verified by (test/check) | Status  |
+| ------ | ----------------------------- | ------------------------ | ------- |
+| INV-1  |                               |                          | pending |
+| TR-1   |                               |                          | pending |
+| EDGE-1 |                               |                          | pending |
