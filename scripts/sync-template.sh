@@ -14,6 +14,12 @@ mkdir -p template/docs
 cp docs/specs/0000-template.md template/docs/specs/0000-template.md
 cp docs/plans/0000-template.md template/docs/plans/0000-template.md
 
+# .agents/skills — antigravity's discovery path, for dogfooding this
+# repo with agy (mirrors the generator's dual copy for generated
+# projects). Gate-enforced mirror, same discipline as template/.
+mkdir -p .agents/skills
+rsync -a --delete skills/ .agents/skills/
+
 # Pristine payloads (created once by CR-0003; sync must never touch):
 #   template/Justfile, template/docs/BACKLOG.md, template/docs/SHORTCUTS.md
-echo "synced: AGENTS.md, skills/, specs+plans templates"
+echo "synced: AGENTS.md, skills/, specs+plans templates, .agents/skills/"
