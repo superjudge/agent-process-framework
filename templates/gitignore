@@ -8,6 +8,7 @@ Thumbs.db
 
 # Agent-tool working state (per-user, not project process artifacts)
 .lumo/
+.popperpowers/
 
 # Just/jetbrains/etc caches if projects add them later
 .junie/

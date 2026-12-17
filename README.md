@@ -86,7 +86,7 @@ without overwriting existing files.
 hooks.json                      root Antigravity hook manifest
 hooks/                          SessionStart + PreToolUse Node ESM handlers
 rules/AGENTS.md                 canonical plugin process rules (< 24 KB)
-skills/                         6 lifecycle skills (init, brainstorm, falsify, implement, review, retro)
+skills/                         8 lifecycle skills (init, brainstorm, falsify, implement, review, finish, debug, retro)
 templates/                      plugin-owned spec/plan templates & starter files
 .agents/skills.json             local skill discovery pointer for self-hosting
 AGENTS.md                       this repo's thin project config + marker
@@ -107,8 +107,9 @@ markdownlint & `validate-plugin.mjs` + `build` `node --check` + `test`
 
 ## Acknowledgments
 
-Several process concepts — the ruling ledger, enumerated stop conditions, the
-spike concept, review-reception discipline, and plugin-root distribution — were
-adapted from [Superpowers](https://github.com/obra/superpowers) (MIT-licensed),
-reshaped for this project's spec/CR, formal contract, and externally-enforced-gate
-idiom.
+Several process concepts — systematic root-cause debugging, test-falsification guards, the
+ruling ledger, enumerated stop conditions, fresh verification gates, two-part structural &
+reasonable-person review discipline, workspace/worktree finish safety, optional continuous
+multi-slice execution, the spike concept, and plugin-root distribution — were adapted from
+[Superpowers](https://github.com/obra/superpowers) (MIT-licensed), reshaped for this project's
+spec/CR, formal contract, and externally-enforced-gate idiom.

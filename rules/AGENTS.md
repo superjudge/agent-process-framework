@@ -108,9 +108,10 @@ populating `## Verification` traceability rows (`pending → verified`, or
 pre-approved `excluded`) and appending dated Rulings to `## Amendments` are
 normal implementation steps; normative sections (`Contracts`, `Domain model &
 state`, `Invariants`, `Edge cases`) may not be silently edited. Marking a
-previously planned check `excluded` mid-slice requires a dated Ruling; dropping a
-required behavior is never a valid `excluded` status. Status flips `approved →
-implemented` only after `spec-review` passes with zero unresolved findings and
+previously planned check `excluded` mid-slice requires a dated Ruling;
+dropping a required behavior is never a valid `excluded` status.
+Status flips `approved → implemented` only after `spec-review` passes with zero
+unresolved blocking findings (Part 2 `Minor` items may be deferred) and fresh
 `just verify` is green. Editing an `implemented` spec is forbidden; open a new
 CR that supersedes it and mark the old one's Status line `superseded by NNNN`.
 
@@ -167,12 +168,25 @@ are not yours to rule on.
 - `verify` runs: format check, lint with warnings denied, build, tests. CI runs
   the identical command. Do not weaken checks to pass; fix the code.
 - Trivial changes (docs, comments) may use `just verify-light` if defined.
+- **Fresh-evidence gate:** Before claiming any task or check passes:
+  1. Identify the exact gate command (`just verify`, or `just verify-light` for
+     trivial docs).
+  2. Run it **fresh after the final edit** — prior runs and `"should pass"`
+     never count.
+  3. Read the full output and exit code, including warnings and skipped checks.
+  4. State the claim citing only directly observed results and exact scope;
+     never trust an unverified subagent `"passed"` report without checking
+     `git diff` and command output.
+- **Red Flags (STOP — you are rationalizing):** `"should pass"`, `"probably"`,
+  `"I'm confident"`, presenting a partial check as a full pass, or making an
+  unledgered deviation instead of recording a Ruling.
 
 ## Review discipline
 
-Before merging (while the CR is still `approved`), run a Popperian falsification
-critique of the diff **against the spec, not in general** (prefer a fresh
-reviewer context separate from the implementer when supported):
+Before merging (while the CR is still `approved`), run a `spec-review` critique
+(prefer a fresh reviewer context separate from the implementer when supported):
+
+**Part 1 — Popperian spec-falsification (always blocking):**
 
 1. Assume a flaw exists: walk `INV-n`, `TR-n` (allowed and `[FORBIDDEN]`), and
    `Contracts` (`Requires`/`Ensures`/`Unchanged`), attempting to construct a
@@ -180,16 +194,28 @@ reviewer context separate from the implementer when supported):
    each.
 2. Walk `EDGE-n` (and decision tables): handled, verified, or legitimately
    excluded?
-3. Audit the CR's `## Verification` traceability table: zero `pending` rows;
+3. Spot-check new/changed tests for falsifiability (no mirror assertions or
+   mock-only assertions).
+4. Audit the CR's `## Verification` traceability table: zero `pending` rows;
    every ID maps to real mechanical verification in `just verify` (test,
    compile-time type/exhaustiveness check in `build`, lint rule, or gate
    check), a concrete doc/diff or pre-approved manual smoke check for
    doc/process CRs, or a pre-approved / Ruling-backed `excluded` rationale.
-4. Check non-goals were actually not done.
-5. Anything found → fix, or amend the spec / record a Ruling before flipping
-   Status to `implemented`.
+5. Check non-goals were actually not done and verify `ADR-nnnn` hygiene.
 
-Generic style comments are noise here; the linter owns style.
+**Part 2 — Structural & reasonable-person sanity check (tiered gating):**
+
+- Flag non-spec structural sprawl/duplication outside linter coverage and
+  obvious reasonable-person expectations omitted by the spec, plus emit a
+  mandatory `Declined to judge` list for any out-of-spec items set aside.
+- `Critical` / `Important` findings block merge until fixed, settled via factual
+  Ruling (`CR-0002 EDGE-5`), or arbitrated by the user. `Minor` findings never
+  block merge (surface in the report or log in `docs/SHORTCUTS.md` if triggered).
+
+**Fix-loop cap:** Re-review fixes scope to the fix diff, covering tests, and
+direct callers/contracts; cap at **3 fix rounds** (`fixRound` `0..3`). Past
+Round 3, stop looping — factual disputes settle by Ruling; unmet Part 1 defects
+or judgment/scope trade-offs escalate to the user.
 
 ## Post-merge retrospective (for escaped bugs)
 
