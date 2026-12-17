@@ -1,6 +1,6 @@
 # 0005 — Lightweight formal contracts, Popperian falsification, and traceability
 
-Status: approved
+Status: implemented
 Date: 2026-12-17
 Author: Johan Liseborn
 
