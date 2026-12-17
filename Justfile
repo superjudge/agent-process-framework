@@ -1,46 +1,33 @@
-# Self-verification and project generator
+# Self-verification for the popperpowers plugin repository
 
-# ---- Gate for THIS repo (markdown-only) ----
-
+# ---- Gate for THIS repo ----
 # Stages: fmt → lint → build → test, chained by `verify` (the one gate).
 
 default:
     @just --list
 
-[doc: "Format-check all markdown (prettier --check)"]
+[doc: "Format-check all markdown, JSON, and JS files (prettier --check)"]
 fmt:
     @npx --yes prettier --check .
 
-[doc: "Lint all markdown (markdownlint)"]
+[doc: "Lint markdown (markdownlint) and validate popperpowers plugin structure"]
 lint:
     @npx --yes markdownlint-cli .
+    @node scripts/validate-plugin.mjs
 
-[doc: "Gate-enforced drift check: template/ staging copies vs live files"]
+[doc: "Syntax-check all Node ESM hooks and scripts"]
 build:
-    @./scripts/check-template-sync.sh
+    @node --check hooks/session-start.mjs hooks/pre-tool-use.mjs hooks/lib/workspace.mjs scripts/validate-plugin.mjs
 
-[doc: "(internal) regenerate template/ staging copies from live files"]
-template-sync:
-    @./scripts/sync-template.sh
-
-[doc: "Regenerate template/ staging copies from live files (sync)"]
-sync-template: template-sync
-    @echo "template/ synced from live files"
+[doc: "Run automated Node tests and offline markdown link check (lychee)"]
+test:
+    @node --test tests/*.test.mjs
+    @~/.cargo/bin/lychee --version >/dev/null 2>&1 || command -v lychee >/dev/null && \
+      { ~/.cargo/bin/lychee --offline --no-progress . 2>/dev/null || lychee --offline --no-progress .; } \
+      || echo "test: lychee not installed; skipping link check (cargo/brew install lychee)"
 
 [doc: "THE gate: fmt + lint + build + test; definition of done"]
 verify: fmt
     @just lint
     @just build
     @just test
-
-[doc: "Link-check all markdown (lychee, offline)"]
-test:
-    @~/.cargo/bin/lychee --version >/dev/null 2>&1 || command -v lychee >/dev/null && \
-      { ~/.cargo/bin/lychee --offline --no-progress . 2>/dev/null || lychee --offline --no-progress .; } \
-      || echo "test: lychee not installed; skipping link check (cargo/brew install lychee)"
-
-# ---- Generator ----
-
-[doc: "Create a new project from this template (MODE: single | worktree)"]
-new NAME HOST MODE="single":
-    @bash scripts/new-project.sh {{NAME}} {{HOST}} {{MODE}}

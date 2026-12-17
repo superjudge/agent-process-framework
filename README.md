@@ -1,23 +1,23 @@
-# agent-process-framework
+# popperpowers (`agent-process-framework`)
 
-A generator for new projects that enforce a specific AI-assisted
-development process. Not a template you fork: run `just new NAME HOST`
-and get a ready directory.
+A native Antigravity process plugin that enforces spec-driven development
+anchored on lightweight formal contracts, Popperian falsification, and a
+single mechanical verification gate (`just verify`).
 
-Licensed under the MIT License — see `LICENSE`.
+Licensed under the MIT License — see [LICENSE](LICENSE).
 SPDX-License-Identifier: MIT
 
 ## The process (fixed)
 
-- **Heavy front, light middle, automated back.** Lightweight formal
-  contracts (Pre/Post/Frame, optional state transitions `TR-n`, decision
-  tables) + Popperian small-scope falsification before approval
-  (`skills/falsify-spec`); freeform implementation (types → guards →
-  tests); fully automated verification.
+- **Heavy front, light middle, automated back.** Lightweight formal contracts
+  (`Requires`/`Ensures`/`Unchanged`, optional state transitions `TR-n`,
+  decision tables) + Popperian small-scope falsification before approval
+  (`skills/falsify-spec`); freeform implementation (`types → guards → tests`);
+  fully automated verification.
 - **Tiered sizing with escalators.** Requests are sized before implementation
   into Tier 1 (just do it), Tier 2 (5-line mini-spec), or Tier 3 (numbered CR);
   contract/invariant changes and redesign/migration/rework always escalate to
-  Tier 3 (see `AGENTS.md`).
+  Tier 3 (see [rules/AGENTS.md](rules/AGENTS.md)).
 - **No TDD.** Tests are written after/beside implementation, derived from the
   spec's enumerated invariant (`INV-n`), transition (`TR-n`), and edge-case
   (`EDGE-n`) lists and tracked in the CR's `## Verification` traceability
@@ -27,50 +27,88 @@ SPDX-License-Identifier: MIT
   verified. Tests and traceability rows land in the same slice as the code
   they cover — never retrofitted at the end.
 - **Contract first** whenever two sides exist (backend/frontend, modules).
-- **Review is Popperian spec-falsification, not generic code review.** The
-  diff is attacked for minimal counterexamples against `INV-n`, `TR-n`,
+- **Review is Popperian spec-falsification, not generic code review.** The diff
+  is attacked for minimal counterexamples against `INV-n`, `TR-n`,
   Pre/Post/Frame contracts, and the CR's traceability table before flipping
   Status to `implemented`.
 - **Escaped bugs feed back.** Every escaped bug updates the spec template or
   tooling so the bug class becomes mechanically caught.
-- **Exactly one gate to merge: `just verify`.** fmt + lint (deny warnings) +
-  build + tests. Same command in CI.
+- **Exactly one gate to merge: `just verify`.** `fmt` + `lint` (deny warnings) +
+  `build` + `test`. Same command in CI.
+
+## Installing & initializing a project
+
+Install `popperpowers` globally in Antigravity from this repository:
+
+```bash
+agy plugin install https://github.com/superjudge/agent-process-framework
+# or from a local checkout:
+agy plugin install /path/to/agent-process-framework
+```
+
+Once installed, invoke the `init-project` skill inside any new or existing
+repository. It adds a thin `AGENTS.md` containing the activation marker and
+isolation mode, creates `docs/specs/` and `docs/plans/`, and copies starter
+`Justfile`, `docs/BACKLOG.md`, `docs/SHORTCUTS.md`, and `.gitignore` files
+without overwriting existing files.
+
+- **Marker-gated activation:** Full CR, isolation-mode, and `just verify`
+  enforcement activates automatically ONLY in repositories whose root
+  `AGENTS.md` declares `Process: popperpowers`. Unmarked repositories stay
+  untouched.
+- **Three isolation modes** (`Isolation mode: direct | branch | worktree`,
+  with legacy `single` aliased to `branch`):
+  - `direct`: small, single-developer repositories; commits on `main` permitted,
+    gated by `just verify`.
+  - `branch` (default): work on `cr/NNNN-...` / `chore/...` branches cut from
+    `main`.
+  - `worktree`: parallel CR worktrees (`../<repo>-wt-NNNN`), keeping `main`
+    untouched.
+
+## Lifecycle hooks
+
+`hooks.json` registers two zero-dependency Node.js ESM (`>= 20`) hooks:
+
+- **`SessionStart`** (`hooks/session-start.mjs`): in marked repositories,
+  injects a concise startup orientation (isolation mode, git branch/worktree,
+  open `draft`/`approved` CRs, and any invalid-mode warning). Fails open
+  (`{}`) in unmarked repositories.
+- **`PreToolUse`** (`hooks/pre-tool-use.mjs`, matcher `run_command`): in
+  marked repositories, emits `"decision": "force_ask"` (never `"deny"`) on
+  destructive git commands (`push -f`/`--force`/`--force-with-lease`/`+refspec`,
+  `worktree remove -f`, `reset --hard`, `clean -f`) and on `main`/`master`
+  commits when `Isolation mode` is `branch` or `worktree`.
 
 ## Layout
 
-    AGENTS.md                   canonical process rules (hosts point here)
-    Justfile                    self-verify + the `new` generator entrypoint
-    docs/specs/0000-template.md the CR/spec template (numbered convention)
-    docs/plans/                 per-CR slice plans for large changes (optional)
-    docs/BACKLOG.md             ideas/requirements not yet committed to a CR
-    docs/SHORTCUTS.md           dated not-now ledger with revisit triggers (`SC-<n>`)
-    skills/                     5 lifecycle skill docs (brainstorm, falsify, implement, review, retro)
-    .agents/skills/             Antigravity discovery mirror of `skills/` (gate-synced)
-    template/                   sole staging payload copied by the generator (CR-0003)
-    .github/workflows/          CI: GitHub Actions (primary on GitHub origin)
-    .woodpecker/                CI: Woodpecker (Codeberg fallback)
-    scripts/new-project.sh      the generator itself (reads `template/` only)
-    scripts/sync-template.sh    regenerates `template/` and `.agents/skills/` from live canon
-    scripts/check-template-sync.sh  gate drift check run by `just build`
+```text
+.antigravity-plugin/plugin.json native Antigravity plugin manifest
+hooks.json                      root Antigravity hook manifest
+hooks/                          SessionStart + PreToolUse Node ESM handlers
+rules/AGENTS.md                 canonical plugin process rules (< 24 KB)
+skills/                         6 lifecycle skills (init, brainstorm, falsify, implement, review, retro)
+templates/                      plugin-owned spec/plan templates & starter files
+.agents/skills.json             local skill discovery pointer for self-hosting
+AGENTS.md                       this repo's thin project config + marker
+Justfile                        self-verify gate (fmt + lint + build + test)
+scripts/validate-plugin.mjs     plugin manifest, hook, rule-size, and skill check
+tests/                          automated Node test suite (node --test)
+docs/specs/                     this repo's own CR specifications
+.github/workflows/              CI: GitHub Actions (primary on GitHub origin)
+.woodpecker/                    CI: Woodpecker (Codeberg fallback)
+```
 
 ## Self-hosting
 
 This repo runs its own process: changes of any substance get a numbered spec
-under `docs/specs/`, and `just verify` gates merges (`fmt` + `lint` + `build` +
-`test`: prettier, markdownlint, template-sync drift check, and offline lychee
-link check), locally and in CI.
-
-## Creating a project
-
-    just new my-project claude            # or: opencode | antigravity | lumo
-    just new my-project claude worktree   # optional 3rd arg: single (default) | worktree
-
-Then `cd my-project`, `git init`, and start at `skills/brainstorm-spec`.
+under `docs/specs/`, and `just verify` gates merges (`fmt` prettier + `lint`
+markdownlint & `validate-plugin.mjs` + `build` `node --check` + `test`
+`node --test` & offline `lychee`), locally and in CI.
 
 ## Acknowledgments
 
-Several process concepts — the ruling ledger, enumerated stop
-conditions, the spike concept, and review-reception discipline — were
-adapted from [Superpowers](https://github.com/obra/superpowers)
-(MIT-licensed), reshaped for this project's spec/CR and
-externally-enforced-gate idiom.
+Several process concepts — the ruling ledger, enumerated stop conditions, the
+spike concept, review-reception discipline, and plugin-root distribution — were
+adapted from [Superpowers](https://github.com/obra/superpowers) (MIT-licensed),
+reshaped for this project's spec/CR, formal contract, and externally-enforced-gate
+idiom.
