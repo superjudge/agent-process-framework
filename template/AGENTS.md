@@ -88,13 +88,30 @@ That cost is near zero; a wrong guess on a big change is not.
 
 ## The spec (see docs/specs/0000-template.md)
 
-Numbered `NNNN-short-title.md` in `docs/specs/`. Sections are mandatory and the
-invariants and edge-case sections MUST be enumerated lists, not prose —
-they are the checklist the review step walks.
+Numbered `NNNN-short-title.md` in `docs/specs/`. Mandatory sections must be
+filled; conditional sections (`Domain model & state`, `Architectural
+decisions`) are omitted when not applicable. The invariants (`INV-n`),
+transitions (`TR-n`, allowed and `[FORBIDDEN]`), and edge-case (`EDGE-n`)
+sections MUST be enumerated lists (or Markdown decision tables with inline
+`EDGE-n` IDs for 2+ flags/modes/states), not prose — they are the checklist
+the review step walks. Non-trivial contracts include light `Requires (Pre)`,
+`Ensures (Post)`, and `Unchanged (Frame)` clauses.
 
-Status lifecycle: `draft → approved → implemented`. Editing an
-`implemented` spec is forbidden; open a new CR that supersedes it and mark
-the old one's Status line `superseded by NNNN`.
+Before presenting a `draft` CR for user approval, run the read-only
+`skills/falsify-spec` pass (in a fresh critic context when supported) to
+hunt for minimal small-scope counterexamples.
+
+Status lifecycle: `draft → approved → implemented`. While `approved`,
+populating `## Verification` traceability rows (`pending → verified`, or
+pre-approved `excluded`) and appending dated Rulings to `## Amendments` are
+normal implementation steps; normative sections (`Contracts`, `Domain model
+& state`, `Invariants`, `Edge cases`) may not be silently edited. Marking a
+previously planned check `excluded` mid-slice requires a dated Ruling;
+dropping a required behavior is never a valid `excluded` status. Status
+flips `approved → implemented` only after `spec-review` passes with zero
+unresolved findings and `just verify` is green. Editing an `implemented`
+spec is forbidden; open a new CR that supersedes it and mark the old one's
+Status line `superseded by NNNN`.
 
 Non-goals and open-questions sections exist for a reason: unresolved
 questions must not silently leak into implementation. If a spec hits an
@@ -131,10 +148,16 @@ these four are not yours to rule on.
   quarantined — it never merges, and its artifacts disappear unless
   the user explicitly promotes it (promotion = a new request through
   the sizing ladder; the spike's work then starts fresh).
+- **Enforcement hierarchy:** encode invariants and forbidden transitions in
+  **types first** (make illegal states unrepresentable), **runtime
+  guards/assertions second**, and **tests third**.
 - No TDD. Tests are written after/beside the code of the SAME slice,
-  derived from the spec's edge-case and invariant list. Preference order:
-  property/fuzz tests for invariants, example tests for edge cases.
-  Retro-fitting tests at the end is a violation of this process.
+  derived from the spec's invariant, transition, and edge-case lists.
+  Preference order: property/fuzz tests for `INV-n`/`TR-n`, example tests
+  for `EDGE-n`. Cite `CR-NNNN INV-k` / `TR-k` / `EDGE-k` in test names or
+  concise guard comments, and populate the matching `## Verification`
+  traceability rows in the same slice. Retro-fitting tests or traceability
+  at the end is a violation of this process.
 - Contract first when two sides exist: agree the interface (types, schema,
   endpoint signature) and stub both sides before filling either.
 
@@ -147,15 +170,25 @@ these four are not yours to rule on.
 
 ## Review discipline
 
-Before merging, critique the diff **against the spec, not in general**:
+Before merging (while the CR is still `approved`), run a Popperian
+falsification critique of the diff **against the spec, not in general**
+(prefer a fresh reviewer context separate from the implementer when
+supported):
 
-1. Walk the spec's invariant list; for each, ask "how could this diff
-   violate it?"
-2. Walk the edge-case list; for each, ask "is it handled, tested, or
-   deliberately excluded in the spec?"
-3. Check non-goals were actually not done.
-4. Anything found → fix, or amend the spec if the spec was wrong (then it
-   wasn't implemented yet; amend before marking `implemented`).
+1. Assume a flaw exists: walk `INV-n`, `TR-n` (allowed and `[FORBIDDEN]`),
+   and `Contracts` (`Requires`/`Ensures`/`Unchanged`), attempting to
+   construct a minimal concrete counterexample (`inputs + state + file:line`)
+   that breaks each.
+2. Walk `EDGE-n` (and decision tables): handled, verified, or legitimately
+   excluded?
+3. Audit the CR's `## Verification` traceability table: zero `pending` rows;
+   every ID maps to real mechanical verification in `just verify` (test,
+   compile-time type/exhaustiveness check in `build`, lint rule, or gate
+   check), a concrete doc/diff or pre-approved manual smoke check for
+   doc/process CRs, or a pre-approved / Ruling-backed `excluded` rationale.
+4. Check non-goals were actually not done.
+5. Anything found → fix, or amend the spec / record a Ruling before
+   flipping Status to `implemented`.
 
 Generic style comments are noise here; the linter owns style.
 

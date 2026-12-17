@@ -9,21 +9,28 @@ SPDX-License-Identifier: MIT
 
 ## The process (fixed)
 
-- **Heavy front, light middle, automated back.** Heavy spec/brainstorm/design
-  review; freeform implementation; verification is fully automated.
+- **Heavy front, light middle, automated back.** Lightweight formal
+  contracts (Pre/Post/Frame, optional state transitions `TR-n`, decision
+  tables) + Popperian small-scope falsification before approval
+  (`skills/falsify-spec`); freeform implementation (types → guards →
+  tests); fully automated verification.
 - **Tiered sizing with escalators.** Requests are sized before implementation
   into Tier 1 (just do it), Tier 2 (5-line mini-spec), or Tier 3 (numbered CR);
   contract/invariant changes and redesign/migration/rework always escalate to
   Tier 3 (see `AGENTS.md`).
 - **No TDD.** Tests are written after/beside implementation, derived from the
-  spec's enumerated edge-case and invariant list. Property/fuzz testing is
-  preferred for invariants.
+  spec's enumerated invariant (`INV-n`), transition (`TR-n`), and edge-case
+  (`EDGE-n`) lists and tracked in the CR's `## Verification` traceability
+  table. Property/fuzz testing and static type constraints are preferred for
+  invariants.
 - **Vertical slices.** Implementation proceeds in slices; each slice ends
-  verified. Tests land in the same slice as the code they cover — never
-  retrofitted at the end.
+  verified. Tests and traceability rows land in the same slice as the code
+  they cover — never retrofitted at the end.
 - **Contract first** whenever two sides exist (backend/frontend, modules).
-- **Review is spec-critique, not generic code review.** The diff is attacked
-  against the spec's invariant/edge-case lists specifically.
+- **Review is Popperian spec-falsification, not generic code review.** The
+  diff is attacked for minimal counterexamples against `INV-n`, `TR-n`,
+  Pre/Post/Frame contracts, and the CR's traceability table before flipping
+  Status to `implemented`.
 - **Escaped bugs feed back.** Every escaped bug updates the spec template or
   tooling so the bug class becomes mechanically caught.
 - **Exactly one gate to merge: `just verify`.** fmt + lint (deny warnings) +
@@ -37,7 +44,7 @@ SPDX-License-Identifier: MIT
     docs/plans/                 per-CR slice plans for large changes (optional)
     docs/BACKLOG.md             ideas/requirements not yet committed to a CR
     docs/SHORTCUTS.md           dated not-now ledger with revisit triggers (`SC-<n>`)
-    skills/                     the process as skill docs, not chat prompts
+    skills/                     5 lifecycle skill docs (brainstorm, falsify, implement, review, retro)
     .agents/skills/             Antigravity discovery mirror of `skills/` (gate-synced)
     template/                   sole staging payload copied by the generator (CR-0003)
     .github/workflows/          CI: GitHub Actions (primary on GitHub origin)

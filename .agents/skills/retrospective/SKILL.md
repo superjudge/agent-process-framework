@@ -14,16 +14,22 @@ exists because the process already failed once.
 1. **Trace the escape.** Write `docs/retros/YYYY-MM-DD-<slug>.md`:
    - What happened (symptom, user-visible impact)
    - Root cause chain (not "human error" — name the missing mechanism)
+   - What minimal counterexample falsified our spec or implementation
+     (smallest input/state sequence reproducing the failure), and why
+     didn't `falsify-spec`, `spec-review`, or property tests generate it?
    - Which artifact SHOULD have caught it and why it didn't:
-     CR missing an edge case? Spec-review step not walked? Verify gap?
+     CR missing an edge case, frame condition, or forbidden `TR-n`?
+     Spec-falsification or spec-review step not walked? Verify gap?
      Contract ambiguity? Test written as example when a property test
-     was needed?
+     or static type constraint was needed?
 
 2. **Convert to a mechanical catch.** Mandatory — "we'll be more
    careful" is not an acceptable outcome of this skill. Pick the
    cheapest check that makes this bug CLASS (not this instance)
    impossible to ship again:
-   - a new property/fuzz test (most invariants)
+   - encode the escaped counterexample as a permanent regression/property
+     test (most invariants and transitions)
+   - a static type constraint (make the illegal state unrepresentable)
    - a new lint rule (structural mistakes)
    - an assert/runtime guard (defense in depth for data corruption)
    - a new stage in `just verify` (whole-class gate)
