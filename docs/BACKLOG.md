@@ -16,3 +16,7 @@ payment; here when they're new capability.
 ## Entries
 
 <!-- one line per item, oldest last; format: - <idea> (context: <why>) -->
+
+- Review Matt Pocock's agent skills and draw inspiration for popperpowers.
+- Add explicit guidance around DRY and YAGNI to the process rules/skills.
+- Review _The Pragmatic Programmer_ / pragmatic programming principles and draw inspiration.
